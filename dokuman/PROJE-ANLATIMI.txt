@@ -158,6 +158,15 @@ AYARLAR
 Belgenin kendisi değil, okunan metin saklanır. Yapay zekâ servisine veya başka
 bir sunucuya hiçbir şey gönderilmez.
 
+Diller: Türkçe ve İngilizce listeler her zaman okunur. Almanca, Fransızca,
+İspanyolca, İtalyanca ve Portekizce listeler, uygulama o dildeyken okunur.
+Örneğin İtalyanca bir liste için önce Ayarlar > Dil > Italiano seçilmelidir.
+Bunun nedeni kısa sözcüklerdir: İtalyanca "con" ile Almanca "mit" gibi sözcükler
+başka dilde yanlış anlaşılabilir.
+
+Dil ilk açılışta telefonun dilinden seçilir; tanıtım ekranından veya Ayarlar'dan
+her an değiştirilebilir. Kayıtlar dil değişince olduğu gibi kalır.
+
 
 --------------------------------------------------------------------------------
 5. FOTOĞRAFTAN YEMEK TANIMA
@@ -345,7 +354,7 @@ Bilerek bırakılanlar
     disk şifrelemesi korur; kilidi kırılmış (root) telefonda bu koruma zayıflar.
 
 Bunlar uygulamanın kendi testleridir, bağımsız bir güvenlik firmasının denetimi
-değildir. Bütün testler "npm test" ile yeniden çalıştırılabilir (98 test).
+değildir. Bütün testler "npm test" ile yeniden çalıştırılabilir (177 test).
 
 
 --------------------------------------------------------------------------------
@@ -415,7 +424,13 @@ Hazır olanlar (yayin klasöründe)
   magaza-<dil>.md yedi dilde mağaza metinleri
   FORMLAR.md      Play Console formlarının yanıtları
   gizlilik.html   yedi dilde gizlilik politikası sayfası
-  gorseller       simge, tanıtım görselleri, ekran görüntüleri
+  gorseller       simge, tanıtım görselleri (Türkçe, İngilizce) ve yedi dilde
+                  altışar ekran görüntüsü
+
+Depo ve web sayfası
+  Kaynak kod: github.com/SphereXLabs/offline-first-fitness-uygulamas
+  Tanıtım sayfası: sinankaradayi.com deposunda "claude/antrenman-defteri" dalı.
+  Canlıya, site sahibi onaylayınca ana dala alınarak çıkar.
 
 Komutlar
   npm run release:site    gizlilik sayfasını ve app-ads.txt dosyasını hazırlar

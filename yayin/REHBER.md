@@ -43,7 +43,7 @@ Kodla ilgili kısım hazır. Aşağıdakiler hesap sahibi olarak senin yapman ge
 ## 5. Mağaza sayfası
 
 - Metinler: `yayin/magaza-<dil>.md` (yedi dil)
-- Görseller: `yayin/gorseller` (simge 512×512, tanıtım görseli 1024×500, iki dilde altışar ekran görüntüsü 1080×2220)
+- Görseller: `yayin/gorseller` (simge 512×512, tanıtım görseli 1024×500, yedi dilde altışar ekran görüntüsü 1080×2220; tanıtım görseli Türkçe ve İngilizce)
 - Form yanıtları: `yayin/FORMLAR.md`
 
 ## 6. Kapalı test (yeni kişisel hesaplarda zorunlu)
