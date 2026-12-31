@@ -19,7 +19,7 @@ export default function TabsLayout() {
         tabBarInactiveTintColor: C.dim,
         tabBarHideOnKeyboard: true,
         tabBarStyle: { backgroundColor: C.surface, borderTopColor: C.line, height: 62 + insets.bottom, paddingTop: 4 },
-        tabBarLabelStyle: { fontSize: 11, lineHeight: 15, fontWeight: '600' },
+        tabBarLabelStyle: { fontSize: t('Antrenman').length > 10 ? 10 : 11, /* İtalyanca "Allenamento" sığsın */ lineHeight: 15, fontWeight: '600' },
         tabBarItemStyle: { paddingHorizontal: 0 },
       }}
     >

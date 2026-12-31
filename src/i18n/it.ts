@@ -56,7 +56,7 @@ export const IT: Record<string, string> = {
   "Beslenme": "Nutrizione",
   "İlerleme": "Progressi",
   "Hareketler": "Esercizi",
-  "Kan testi": "Esame del sangue",
+  "Kan testi": "Analisi",
   "Karşılaştır": "Confronta",
   "Ayarlar": "Impostazioni",
   "Supplement": "Integratori",

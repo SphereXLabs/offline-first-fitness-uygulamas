@@ -106,7 +106,7 @@ export default function Welcome() {
       </ScrollView>
       <Row style={{ paddingHorizontal: 20 }}>
         {step > 0 && <Btn label={t('Geri')} style={{ flex: 1 }} onPress={() => setStep(step - 1)} disabled={busy} />}
-        {!last && step === 0 && <Btn label={t('Atla')} style={{ flex: 1 }} onPress={() => finish('/')} />}
+        {!last && step === 0 && <Btn label={t('Atla')} onPress={() => finish('/')} />}
         {!last && <Btn kind="primary" label={t('Devam')} style={{ flex: 2 }} onPress={() => setStep(step + 1)} />}
       </Row>
     </View>
