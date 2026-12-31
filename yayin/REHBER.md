@@ -42,7 +42,7 @@ Kodla ilgili kısım hazır. Aşağıdakiler hesap sahibi olarak senin yapman ge
 
 ## 5. Mağaza sayfası
 
-- Metinler: `yayin/magaza-tr.md`, `yayin/magaza-en.md`
+- Metinler: `yayin/magaza-<dil>.md` (yedi dil)
 - Görseller: `yayin/gorseller` (simge 512×512, tanıtım görseli 1024×500, iki dilde altışar ekran görüntüsü 1080×2220)
 - Form yanıtları: `yayin/FORMLAR.md`
 

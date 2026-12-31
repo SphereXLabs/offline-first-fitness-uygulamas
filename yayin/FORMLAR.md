@@ -1,6 +1,6 @@
 # Play Console formları: hazır yanıtlar
 
-Yanıtlar uygulamanın 1.2.0 sürümüne göre yazıldı. Formların doğruluğundan hesap sahibi sorumludur; göndermeden önce kendin de oku. Menü adları değişmiş olabilir.
+Yanıtlar uygulamanın 1.3.0 sürümüne göre yazıldı. Formların doğruluğundan hesap sahibi sorumludur; göndermeden önce kendin de oku. Menü adları değişmiş olabilir.
 
 ## Uygulama içeriği
 

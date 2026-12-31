@@ -1,7 +1,7 @@
 ﻿================================================================================
 ANTRENMAN DEFTERİ
 Projenin baştan sona anlatımı
-Sürüm 1.2.0 (yapı 3) · 29 Aralık 2026
+Sürüm 1.3.0 (yapı 4) · 31 Aralık 2026
 ================================================================================
 
 İÇİNDEKİLER
@@ -32,7 +32,8 @@ Sürüm 1.2.0 (yapı 3) · 29 Aralık 2026
 
 Antrenman Defteri; antrenman programını, yapılan setleri, öğünleri, takviyeleri,
 vücut ölçülerini ve kan testi sonuçlarını tek yerde tutan bir Android
-uygulamasıdır. Türkçe ve İngilizce kullanılabilir.
+uygulamasıdır. Türkçe, İngilizce, Almanca, Fransızca, İspanyolca, İtalyanca ve
+Portekizce (Brezilya) kullanılabilir.
 
 Çözdüğü sorun şu: antrenör WhatsApp'tan bir liste gönderir, diyetisyen PDF verir,
 laboratuvar bir rapor basar. Bunların hepsi ayrı yerlerde kalır ve salonda
@@ -99,10 +100,11 @@ ANTRENMAN
     antrenmanları bozmaz.
 
 HAREKETLER
-  - 897 hareketin İngilizce ve Türkçe anlatımı, internetsiz.
+  - 897 hareketin yedi dilde anlatımı, internetsiz. Makine çevirisi olanların
+    altında bu yazar ve İngilizce aslı açılabilir.
   - 226 hareketin gösterimi: 68'inde kısa video, 203'ünde çizim (bazılarında
     ikisi birden). Diğerlerinde çalışan kasları gösteren harita ve yazılı anlatım.
-  - Türkçe veya İngilizce arama; ev, salon, kas, favori ve kardiyo süzgeçleri.
+  - Türkçe, İngilizce veya seçili dilde arama; ev, salon, kas, favori ve kardiyo süzgeçleri.
   - Kendi hareketini ekleme, MuscleWiki sayfası sabitleme.
 
 BESLENME
@@ -204,7 +206,7 @@ Klasörler
   src/domain       hesaplar, eşleştirme, tarih/sayı, kılavuz metni
   src/import       metinden program, beslenme listesi ve tahlil okuyucuları
   src/services     yedek, bildirim, kütüphane, reklam, dosya seçimi
-  src/i18n         Türkçe/İngilizce metinler
+  src/i18n         yedi dilin metinleri (anahtar = Türkçe metin)
   modules          Android'e özgü okuma modülü
   assets           hareketler, besinler, görseller
   tests            testler
@@ -230,7 +232,7 @@ uygulanır; yarım kalan kayıt oluşmaz.
   İlerleme    body_entry, lab_marker, lab_test, lab_result
   Diğer       import_doc (okunan belge metni), setting (ayarlar)
 
-Şema sürümlüdür (şu an 2). Uygulama güncellenince eski kayıtlar sırayla yeni
+Şema sürümlüdür (şu an 3). Uygulama güncellenince eski kayıtlar sırayla yeni
 yapıya taşınır. Eski sürümden alınan yedek yeni sürüme yüklenebilir.
 
 
@@ -242,7 +244,8 @@ yapıya taşınır. Eski sürümden alınan yedek yeni sürüme yüklenebilir.
   Hareket videoları      wger, Goulart               CC BY-SA 4.0
   Hareket çizimleri      Everkinetic                 CC BY-SA 4.0
   Kas haritası           react-native-body-highlighter   MIT
-  Türkçe anlatımlar      OPUS-MT makine çevirisi, sık hareketler elle   CC BY 4.0
+  Çevrilen anlatımlar    OPUS-MT makine çevirisi, sık hareketler elle
+                         (dile göre CC BY 4.0 veya Apache-2.0)
   Besin değerleri        USDA FoodData Central       CC0
                          (Türk yemekleri tariflerden hesaplandı)
   Yemek modeli           SigLIP 2                    Apache-2.0
@@ -409,10 +412,9 @@ Koruma önlemleri
 
 Hazır olanlar (yayin klasöründe)
   REHBER.md       adım adım yayın rehberi
-  magaza-tr.md    Türkçe mağaza metinleri
-  magaza-en.md    İngilizce mağaza metinleri
+  magaza-<dil>.md yedi dilde mağaza metinleri
   FORMLAR.md      Play Console formlarının yanıtları
-  gizlilik.html   Türkçe ve İngilizce gizlilik politikası sayfası
+  gizlilik.html   yedi dilde gizlilik politikası sayfası
   gorseller       simge, tanıtım görselleri, ekran görüntüleri
 
 Komutlar
@@ -460,7 +462,11 @@ kullanan telefonlarla uyumludur. İkisi de Play'in istediği şartlardır.
     sistemiyle test edildi; gerçek gösterim için AdMob hesabı gerekir.
   - Mağaza paketi (.aab) gerçek kimliklerle ve senin anahtarınla üretilmedi.
     Expo bulut derlemesi de denenmedi.
-  - Türkçe anlatımların çoğu makine çevirisidir ve ekranda belirtilir.
+  - Hareket anlatımlarının çoğu makine çevirisidir ve ekranda belirtilir. Her
+    dilde en sık kullanılan 76 hareket elle yazılmıştır.
+  - Almanca, Fransızca, İspanyolca, İtalyanca ve Portekizce metinleri ana dili
+    bu diller olan biri okumadı. Yayından önce okutulması iyi olur.
+  - Az bilinen hareketlerin adı bu beş dilde İngilizce kalır.
   - El yazısı listeler güvenilir okunmaz.
   - Yalnızca Android içindir; iPhone sürümü yoktur.
   - Renk ödülünün süresi telefon saatine göre sayılır; saatini değiştiren biri

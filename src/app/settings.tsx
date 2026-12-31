@@ -4,7 +4,7 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { Linking } from 'react-native';
 import { C } from '@/components/theme';
-import { Btn, Card, confirm, ListRow, notify, Screen, Section, Segmented, T } from '@/components/ui';
+import { Btn, Card, confirm, ListRow, notify, Screen, Section, T } from '@/components/ui';
 import { getSetting } from '@/db/repos/settings';
 import { accentName } from '@/domain/accents';
 import { fmtDay, toDay } from '@/domain/dates';

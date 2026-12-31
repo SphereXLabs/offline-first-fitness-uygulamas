@@ -1,6 +1,6 @@
 # Antrenman Defteri
 
-Çevrimdışı öncelikli antrenman, beslenme, supplement ve kan testi defteri (Android). Üyelik ve sunucu yok; veriler cihazdaki SQLite'ta durur. Türkçe ve İngilizce.
+Çevrimdışı öncelikli antrenman, beslenme, supplement ve kan testi defteri (Android). Üyelik ve sunucu yok; veriler cihazdaki SQLite'ta durur. Arayüz yedi dilde: Türkçe, İngilizce, Almanca, Fransızca, İspanyolca, İtalyanca, Portekizce (Brezilya).
 
 **Teknoloji:** Expo SDK 58 · React Native · TypeScript · expo-router · expo-sqlite
 
@@ -19,7 +19,7 @@ Play Store paketi (AAB) ve yayın adımları: `yayin/REHBER.md`.
 ## Klasörler
 
 ```
-assets/data/                 hareketler, Türkçe anlatımlar, besin tablosu, yemek etiketleri
+assets/data/                 hareketler, altı dilde anlatımlar, besin tablosu, yemek etiketleri
 assets/media/                hareket videoları (wger) ve çizimleri (Everkinetic); lisans: LICENSE.md
 modules/local-reader/        Android modülü: yazı okuma (ML Kit), PDF (PdfBox), yemek tanıma (ONNX)
 src/app/                     ekranlar (expo-router): (tabs) = 5 ana sekme, diğerleri detay ekranları
@@ -29,7 +29,7 @@ src/db/schema.ts             migration listesi (yayınlanmış madde değiştiri
 src/db/repos/                modül başına sorgular
 src/domain/                  etiketler, besin hesabı, hareket eşleştirme, kılavuz metni, tarih/sayı yardımcıları
 src/import/                  metin → antrenman programı / beslenme listesi / tahlil ayrıştırıcıları
-src/i18n/                    t() ve İngilizce sözlük (anahtar = Türkçe metin)
+src/i18n/                    t() ve altı sözlük (anahtar = Türkçe metin)
 src/services/                kütüphane eşitleme, yedek, bildirim, dinlenme sayacı, MuscleWiki linki
 tests/                       gerçek SQLite (node:sqlite) üzerinde testler; corpus/ = örnek listeler
 scripts/                     assets/data dosyalarını üreten betikler, yayın ve manifest denetimi
@@ -49,8 +49,12 @@ yemek etiketleriyle (`food-labels.json`) karşılaştırılır. Porsiyon **ölç
 
 ## Dil
 
-Metinler `t('Türkçe metin')` ile yazılır; İngilizcesi `src/i18n/en.ts`. Eksik çeviri veya t() dışında kalmış
+Metinler `t('Türkçe metin')` ile yazılır; çevirileri `src/i18n/<dil>.ts`. Eksik çeviri veya t() dışında kalmış
 Türkçe metin `tests/i18n.test.ts`'i düşürür. Modül düzeyindeki sabitlerde t() doğrudan çağrılmaz, getter kullanılır.
+
+- Hareket ve besin adları: `src/domain/exerciseNamesIntl.ts`, `foodNames.ts`; listelerde geçen yazılışlar: `exerciseWords.ts`, `foodWords.ts`, `src/import/words.ts`. Türkçe ve İngilizce listeler her dilde okunur, öteki dillerin sözcükleri yalnızca uygulama o dildeyken etkindir ("con", "mit" gibi kısa sözcükler karışmasın diye).
+- Hareket anlatımları: 76 hareket elle (`scripts/instructions_manual.<dil>.txt`), kalanı `scripts/translate_instructions.py` + `instructions_fix.py` + `build_instructions_intl.py` ile üretilir ve "otomatik çeviri" diye işaretlenir.
+- Yeni dil eklerken `tests/i18n.test.ts`, `tests/intl.test.ts` ve `tests/intlSafety.test.ts` eksikleri gösterir.
 
 ## Şema
 
@@ -84,7 +88,7 @@ setting (anahtar → JSON)
 | ONNX Runtime | MIT |
 | PdfBox-Android | Apache-2.0 |
 | Yazı okuma: ML Kit | [Google ML Kit şartları](https://developers.google.com/ml-kit/terms) |
-| Anlatım çevirisi: OPUS-MT ile makine çevirisi, sık hareketler elle | CC BY 4.0 |
+| Anlatım çevirisi: OPUS-MT ile makine çevirisi, sık hareketler elle | CC BY 4.0 / Apache-2.0 (modele göre) |
 
 CC BY-SA içerik (`assets/media/`) değiştirilip dağıtılırsa aynı lisansla ve kaynak gösterilerek dağıtılmalıdır;
 bu şart uygulamanın koduna uzanmaz. Kaynak satırı her gösterimin altında ve Ayarlar › Hakkında'da görünür.
