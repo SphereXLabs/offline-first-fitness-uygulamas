@@ -1,5 +1,5 @@
 import { extraLang, getLang } from '@/i18n';
-import { MARKER_NAMES } from './markerNames';
+import { markerNames } from './markerNames';
 
 /**
  * Kan tahlili satır adları. İlk ad, kayıtta kullanılan addır (lab_marker.name); diğerleri raporlardaki yazılışlar.
@@ -72,5 +72,5 @@ const EN_OF = new Map(MARKERS.map((m) => [m.name, m.en]));
 /** Bilinen değerin seçili dildeki adı; kullanıcının eklediği adlar aynen kalır. */
 export const markerLabel = (name: string) => {
   const l = extraLang();
-  return l ? (MARKER_NAMES.get(name)?.[l] ?? name) : getLang() === 'en' ? (EN_OF.get(name) ?? name) : name;
+  return l ? (markerNames().get(name)?.[l] ?? name) : getLang() === 'en' ? (EN_OF.get(name) ?? name) : name;
 };

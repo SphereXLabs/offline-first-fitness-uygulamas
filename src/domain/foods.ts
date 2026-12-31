@@ -3,6 +3,7 @@ import { extraLang, getLang, type ExtraLang } from '@/i18n';
 import { nearly } from './exerciseMatch';
 import { FOOD_NAMES_INTL } from './foodNames';
 import { FOOD_WORDS } from './foodWords';
+import { lazyRecord } from './lazy';
 import { fold } from './text';
 
 /** Besin tablosu: USDA FoodData Central (CC0) + tariflerden hesaplanan Türk yemekleri (est). Değerler 100 g içindir. */
@@ -56,7 +57,7 @@ const SYN: Record<string, string> = {
   yogurdu: 'yogurt', yogurtlu: 'yogurt', yumurtasi: 'yumurta', eggs: 'egg', potatoes: 'potato', tomatoes: 'tomato', cig: 'cig', izgarada: 'izgara', haslama: 'haslanmis', yulafi: 'yulaf', ekmegi: 'ekmek', peyniri: 'peynir', corbasi: 'corba', corbasindan: 'corba', salatasi: 'salata', pilavi: 'pilav', pilavdan: 'pilav', makarnasi: 'makarna', yagi: 'yag', gogusu: 'gogus', gogsu: 'gogus', gogsunden: 'gogus', eti: 'et', dolmasi: 'dolma', sarmasi: 'sarma', suyu: 'su', ezmesi: 'ezme', fistigi: 'fistik', yemegi: 'yemek', baligi: 'balik', koftesi: 'kofte', kebabi: 'kebap', kebab: 'kebap', tatlisi: 'tatli', breasts: 'breast', thighs: 'thigh', almonds: 'almond', walnuts: 'walnut',
 };
 const NOISE = new Set(['ve', 'ile', 'with', 'of', 'the', 'a', 'an', 'az', 'biraz', 'some', 'taze', 'fresh', 'yarim', 'yagli', 'yagsiz', 'tuzsuz', 'baharatli', 'sade', 'orta', 'buyuk', 'kucuk', 'boy', 'medium', 'large', 'small', 'tam', 'pismis', 'cooked', 'plain', 'organik', 'ev', 'yapimi']);
-const NOISE_OF = Object.fromEntries(Object.entries(FOOD_WORDS).map(([l, w]) => [l, new Set([...NOISE, ...w.noise.split(' ')])])) as Record<ExtraLang, Set<string>>;
+const NOISE_OF = lazyRecord(Object.fromEntries(Object.entries(FOOD_WORDS).map(([l, w]) => [l, () => new Set([...NOISE, ...w.noise.split(' ')])])) as Record<ExtraLang, () => Set<string>>);
 const noise = () => { const l = extraLang(); return l ? NOISE_OF[l] : NOISE; };
 const toks = (s: string) => fold(s).split(' ').filter(Boolean).map((w) => SYN[w] ?? w);
 

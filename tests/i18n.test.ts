@@ -6,9 +6,9 @@ import { ES } from '@/i18n/es';
 import { FR } from '@/i18n/fr';
 import { IT } from '@/i18n/it';
 import { PT } from '@/i18n/pt';
-import { EXERCISE_ALIASES_INTL, EXERCISE_NAMES_INTL, INTL_ROWS } from '@/domain/exerciseNamesIntl';
-import { FOOD_NAMES_INTL, FOOD_ROWS } from '@/domain/foodNames';
-import { MARKER_ROWS } from '@/domain/markerNames';
+import { EXERCISE_ALIASES_INTL, EXERCISE_NAMES_INTL, intlRows } from '@/domain/exerciseNamesIntl';
+import { FOOD_NAMES_INTL, foodRows } from '@/domain/foodNames';
+import { markerRows } from '@/domain/markerNames';
 import { buildMatchIndex, matchExercise, SURE } from '@/domain/exerciseMatch';
 import { buildFoodIndex, FOODS, parseFoods } from '@/domain/foods';
 import { guide } from '@/domain/guide';
@@ -61,11 +61,11 @@ describe('dil', () => {
   });
   it('ad tabloları eksiksizdir', () => {
     const ids = new Set<string>(bundle().map((e: { id: string }) => e.id));
-    expect(INTL_ROWS.filter((r) => r.length !== 6 || !ids.has(r[0]) || r.some((c) => !c.trim()))).toEqual([]);
+    expect(intlRows().filter((r) => r.length !== 6 || !ids.has(r[0]) || r.some((c) => !c.trim()))).toEqual([]);
     const foods = new Set(FOODS.map((f) => f.id));
-    expect(FOOD_ROWS.filter((r) => r.length !== 6 || !foods.has(r[0]) || r.some((c) => !c.trim()))).toEqual([]);
-    expect(FOOD_ROWS.length).toBe(foods.size);
-    expect(MARKER_ROWS.filter((r) => r.some((c) => !c.trim()))).toEqual([]);
+    expect(foodRows().filter((r) => r.length !== 6 || !foods.has(r[0]) || r.some((c) => !c.trim()))).toEqual([]);
+    expect(foodRows().length).toBe(foods.size);
+    expect(markerRows().filter((r) => r.some((c) => !c.trim()))).toEqual([]);
     expect(LANGUAGES.map((l) => l.id)).toEqual(['tr', 'en', ...EXTRA_LANGS]);
   });
   it.each(EXTRA_LANGS)('ekranda görünen hareket ve besin adı yazıldığında aynı kayda döner: %s', (l) => {

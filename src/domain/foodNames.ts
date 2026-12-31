@@ -1,4 +1,5 @@
 import type { ExtraLang } from '@/i18n';
+import { lazy, lazyRecord } from './lazy';
 
 /**
  * Besinlerin Almanca | Fransızca | İspanyolca | İtalyanca | Portekizce adları (foods.json id'siyle).
@@ -306,8 +307,6 @@ kokorec|Kokorec (gegrillte Innereien im Brot)|Kokorec (abats grillés en sandwic
 midye_dolma|Gefüllte Muscheln;Muscheln|Moules farcies;Moules|Mejillones rellenos;Mejillones|Cozze ripiene;Cozze|Mexilhões recheados;Mexilhão
 `;
 const COLS: ExtraLang[] = ['de', 'fr', 'es', 'it', 'pt'];
-export const FOOD_ROWS = TABLE.trim().split('\n').map((line) => line.split('|'));
+export const foodRows = lazy(() => TABLE.trim().split('\n').map((line) => line.split('|')));
 /** id → görünen ad ve diğer yazılışlar */
-export const FOOD_NAMES_INTL = Object.fromEntries(
-  COLS.map((l, i) => [l, Object.fromEntries(FOOD_ROWS.map((r) => [r[0], r[i + 1].split(';')]))]),
-) as Record<ExtraLang, Record<string, string[]>>;
+export const FOOD_NAMES_INTL = lazyRecord(Object.fromEntries(COLS.map((l, i) => [l, () => Object.fromEntries(foodRows().map((r) => [r[0], r[i + 1].split(';')]))])) as Record<ExtraLang, () => Record<string, string[]>>);

@@ -1,4 +1,5 @@
 import type { ExtraLang } from '@/i18n';
+import { lazyRecord } from './lazy';
 
 /**
  * Hareket adlarındaki sözcüklerin eşleştiricide kullanılan ortak (İngilizce) karşılığı.
@@ -13,8 +14,8 @@ const build = (phrases: [string, string][], map: string, drop: string): Words =>
   drop: drop.split(' '),
 });
 
-export const EXTRA_WORDS: Record<ExtraLang, Words> = {
-  de: (() => {
+export const EXTRA_WORDS: Record<ExtraLang, Words> = lazyRecord({
+  de: () => {
     const w = build(
       [
         ['kreuzheben gestreckt(?:e beine)?|rum(?:anisches)? kreuzheben', 'romanian deadlift'], ['enge[rn]? griff', 'close grip'], ['breite[rn]? griff', 'wide grip'], ['uber kopf|uberkopf', 'overhead'],
@@ -29,8 +30,8 @@ export const EXTRA_WORDS: Record<ExtraLang, Words> = {
     // Birleşik sözcükler: "Kurzhantelbankdrücken" → "kurzhantel bankdrucken"
     w.phrases.unshift([/\b(kurzhantel|langhantel|schragbank|flachbank|negativbank|kabelzug|kabel|maschinen|multipressen?|trizeps|bizeps|sumo|front)(?=(?:bank|drucken|rudern|curl|kniebeuge|kreuzheben|fly|flieg|seitheben|frontheben|schulter|uberzug|ausfall|zug|seil)[a-z]*)/g, '$1 ']);
     return w;
-  })(),
-  fr: build(
+  },
+  fr: () => build(
     [
       ['tapis course|course (?:a pied )?sur (?:le )?tapis', 'running treadmill'], ['souleve de terre|sdt', 'deadlift'], ['developpe couche|dc', 'bench press'], ['developpe incline', 'incline bench press'], ['developpe decline', 'decline bench press'], ['developpe militaire', 'military press'], ['developpe nuque', 'shoulder press behind neck'],
       ['a un bras|un bras|unilateral|unilaterale', 'onearm'], ['prise serree', 'close grip'], ['prise large', 'wide grip'], ['prise neutre', 'neutral grip'], ['buste penche', 'bent over'], ['elevations? laterales?', 'side lateral raise'], ['elevations? frontales?', 'front raise'],
@@ -41,7 +42,7 @@ export const EXTRA_WORDS: Record<ExtraLang, Words> = {
      marteau=hammer pupitre=preacher releve,releves=raise suspendu,suspendue=hanging dos=back inverse=reverse supination=underhand roumain=romanian`,
     'a au aux la le les l de du des d avec sur en et pour exercice leste lestes lestee lestees',
   ),
-  es: build(
+  es: () => build(
     [
       ['cinta correr|correr en (?:la )?cinta', 'running treadmill'], ['peso muerto', 'deadlift'], ['press (?:de )?banca|banca plana', 'bench press'], ['a una mano|a un brazo|unilateral', 'onearm'], ['agarre (?:cerrado|estrecho)', 'close grip'], ['agarre (?:ancho|abierto|amplio)', 'wide grip'], ['agarre neutro', 'neutral grip'], ['elevacion(?:es)? laterale?s?', 'side lateral raise'],
       ['elevacion(?:es)? frontale?s?', 'front raise'], ['de pie|parado', 'standing'], ['barra fija', 'pullup'], ['barra (?:z|ez|w)', 'ezbar'], ['peso corporal|sin peso', 'bodyweight'], ['curl femoral|femoral', 'leg curl'], ['multi ?power', 'smith machine'], ['por encima de la cabeza|sobre la cabeza', 'overhead'], ['sentadillas? hack', 'hack squat'],
@@ -52,7 +53,7 @@ export const EXTRA_WORDS: Record<ExtraLang, Words> = {
      militar=military frances=lying_triceps_press`,
     'con de del en la el los las a al y para por ejercicio lastre lastradas lastrados lastrado',
   ),
-  it: build(
+  it: () => build(
     [
       ['panca piana', 'bench press'], ['panca inclinata', 'incline bench press'], ['panca declinata', 'decline bench press'], ['panca scott', 'preacher'], ['un braccio|unilaterale|monolaterale', 'onearm'], ['presa stretta', 'close grip'], ['presa larga', 'wide grip'], ['presa inversa|presa supina', 'underhand'],
       ['alzat[ae] laterali?', 'side lateral raise'], ['alzat[ae] frontali?', 'front raise'], ['alzat[ae] (?:posteriori|a 90)', 'reverse fly'], ['in piedi', 'standing'], ['(?:da )?sedut[oa]', 'seated'], ['lat machine', 'lat pulldown'], ['corpo libero', 'bodyweight'], ['bilanciere (?:ez|sagomato)', 'ezbar'], ['multi ?power', 'smith machine'], ['sopra la testa', 'overhead'], ['tirat[ae] al mento', 'upright row'],
@@ -62,7 +63,7 @@ export const EXTRA_WORDS: Record<ExtraLang, Words> = {
      rumeno,rumeni=romanian gamba,gambe=leg estensione,estensioni=extension schiena,dorsali=back slanci=kickback militare=military panca=bench`,
     'con di del della al alla alle ai agli su sul da il la le lo e per a in esercizio zavorrate zavorrati zavorra',
   ),
-  pt: build(
+  pt: () => build(
     [
       ['levantamento terra', 'deadlift'], ['supino reto', 'bench press'], ['supino inclinado', 'incline bench press'], ['supino declinado', 'decline bench press'], ['elevac(?:ao|oes) laterais|elevacao lateral', 'side lateral raise'], ['elevacao frontal', 'front raise'], ['elevacao pelvica', 'hip thrust'], ['unilateral|um braco', 'onearm'],
       ['pegada fechada', 'close grip'], ['pegada aberta', 'wide grip'], ['pegada neutra', 'neutral grip'], ['em pe', 'standing'], ['barra fixa', 'pullup'], ['barra w|barra ez', 'ezbar'], ['cadeira extensora', 'leg extension'], ['cadeira flexora', 'seated leg curl'], ['mesa flexora', 'leg curl'], ['peso corporal', 'bodyweight'], ['barra guiada', 'smith machine'], ['acima da cabeca', 'overhead'], ['agachamento hack', 'hack squat'],
@@ -72,4 +73,4 @@ export const EXTRA_WORDS: Record<ExtraLang, Words> = {
      encolhimento=shrug romeno=romanian perna,pernas=leg costas=back inverso,invertido,invertida=reverse extensora=leg_extension flexora=leg_curl militar=military elevacao=raise`,
     'com de do da no na nos nas ao a o e para por em exercicio peso lastro',
   ),
-};
+});

@@ -1,4 +1,5 @@
 import type { ExtraLang } from '@/i18n';
+import { lazy } from './lazy';
 
 /**
  * Tahlil satırlarının öteki dillerdeki adı: kayıttaki ad | Almanca | Fransızca | İspanyolca | İtalyanca | Portekizce | rapordaki yazılışlar…
@@ -67,8 +68,8 @@ RDW|RDW|IDR|ADE|RDW|RDW|ade|idr|erythrozytenverteilungsbreite
 Nötrofil %|Neutrophile %|Neutrophiles %|Neutrófilos %|Neutrofili %|Neutrófilos %|neutrophile|neutrophiles|polynucleaires neutrophiles|neutrofilos|neutrofili|segmentados
 Lenfosit %|Lymphozyten %|Lymphocytes %|Linfocitos %|Linfociti %|Linfócitos %|lymphozyten|lymphocytes|linfocitos|linfociti|linfocitos tipicos
 `;
-export const MARKER_ROWS = TABLE.trim().split('\n').map((l) => l.split('|'));
+export const markerRows = lazy(() => TABLE.trim().split('\n').map((l) => l.split('|')));
 const COLS: ExtraLang[] = ['de', 'fr', 'es', 'it', 'pt'];
-export const MARKER_NAMES = new Map(MARKER_ROWS.map((r) => [r[0], Object.fromEntries(COLS.map((l, i) => [l, r[i + 1]])) as Record<ExtraLang, string>]));
+export const markerNames = lazy(() => new Map(markerRows().map((r) => [r[0], Object.fromEntries(COLS.map((l, i) => [l, r[i + 1]])) as Record<ExtraLang, string>])));
 /** Seçili dilden bağımsız: tıp terimleri diller arasında çakışmaz. */
-export const markerAliases = (name: string) => MARKER_ROWS.find((r) => r[0] === name)?.slice(1) ?? [];
+export const markerAliases = (name: string) => markerRows().find((r) => r[0] === name)?.slice(1) ?? [];

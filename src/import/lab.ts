@@ -2,6 +2,7 @@ import { tame } from './common';
 import { MARKERS } from '@/domain/markers';
 import { markerAliases } from '@/domain/markerNames';
 import { parseDay } from '@/domain/dates';
+import { lazy } from '@/domain/lazy';
 import { fold } from '@/domain/text';
 
 export interface ParsedLabRow { name: string; value: number; unit: string; ref: string | null; line: string;
@@ -20,13 +21,13 @@ const VALUE = /(?<![\p{L}\d.,])([<>≤≥]?\s*\d+(?:[.,]\d+)?)(?![\d]|[.,]\d)/gu
 const RANGE = /(?:[(\[]?\s*(\d+(?:[.,]\d+)?)\s*-\s*(\d+(?:[.,]\d+)?)\s*[)\]]?)|(?:[(\[]?\s*[<>≤≥]\s*=?\s*\d+(?:[.,]\d+)?\s*[)\]]?)/;
 const n = (s: string) => Number(s.replace(/[<>≤≥\s]/g, '').replace(',', '.'));
 
-const LOOKUP = MARKERS.flatMap((m) => [m.name, ...m.alias.split('|'), ...markerAliases(m.name)].map((a) => ({ m, words: fold(a).split(' ') }))).sort((a, b) => b.words.length - a.words.length || b.words.join('').length - a.words.join('').length);
+const lookup = lazy(() => MARKERS.flatMap((m) => [m.name, ...m.alias.split('|'), ...markerAliases(m.name)].map((a) => ({ m, words: fold(a).split(' ') }))).sort((a, b) => b.words.length - a.words.length || b.words.join('').length - a.words.join('').length));
 
 /** Satır başında bilinen bir tetkik adı arar; en uzun ad kazanır ("LDL kolesterol" ≠ "Kolesterol"). */
 function findMarker(line: string): { m: (typeof MARKERS)[number]; end: number } | null {
   const words = [...line.matchAll(/[\p{L}\d]+/gu)];
   const f = words.map((w) => fold(w[0]).replace(/ /g, ''));
-  for (const { m, words: a } of LOOKUP) {
+  for (const { m, words: a } of lookup()) {
     for (let i = 0; i <= Math.min(2, f.length - a.length); i++) {
       if (!a.every((x, k) => f[i + k] === x)) continue;
       // Önünde yalnızca sıra no veya "S-", "Serum" gibi ek olabilir

@@ -1,4 +1,5 @@
 import type { ExtraLang } from '@/i18n';
+import { lazy, lazyRecord } from './lazy';
 
 /**
  * Sık kullanılan hareketlerin Almanca | Fransızca | İspanyolca | İtalyanca | Portekizce adları.
@@ -101,18 +102,8 @@ Stairmaster|Stairmaster;Treppensteiger;Stepper;Stepmill|Simulateur d'escalier;Es
 Rope_Jumping|Seilspringen;Springseil|Corde à sauter;Saut à la corde;Corde|Saltar a la comba;Comba;Saltar la cuerda;Saltar cuerda;Cuerda|Salto della corda;Corda;Saltare la corda|Pular corda;Corda
 `;
 const COLS: ExtraLang[] = ['de', 'fr', 'es', 'it', 'pt'];
-const names = {} as Record<ExtraLang, Record<string, string>>;
-const aliases = {} as Record<ExtraLang, Record<string, string[]>>;
-for (const l of COLS) { names[l] = {}; aliases[l] = {}; }
-export const INTL_ROWS = TABLE.trim().split('\n').map((line) => line.split('|'));
-for (const [id, ...cells] of INTL_ROWS) {
-  cells.forEach((cell, i) => {
-    const all = cell.split(';');
-    names[COLS[i]][id] = all[0];
-    aliases[COLS[i]][id] = all;
-  });
-}
-/** Ekranda görünen ad */
-export const EXERCISE_NAMES_INTL = names;
+export const intlRows = lazy(() => TABLE.trim().split('\n').map((line) => line.split('|')));
 /** Görünen ad + listelerdeki yazılışlar */
-export const EXERCISE_ALIASES_INTL = aliases;
+export const EXERCISE_ALIASES_INTL = lazyRecord(Object.fromEntries(COLS.map((l, i) => [l, () => Object.fromEntries(intlRows().map((r) => [r[0], r[i + 1].split(';')]))])) as Record<ExtraLang, () => Record<string, string[]>>);
+/** Ekranda görünen ad */
+export const EXERCISE_NAMES_INTL = lazyRecord(Object.fromEntries(COLS.map((l) => [l, () => Object.fromEntries(Object.entries(EXERCISE_ALIASES_INTL[l]).map(([id, all]) => [id, all[0]]))])) as Record<ExtraLang, () => Record<string, string>>);
