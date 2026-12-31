@@ -163,6 +163,7 @@ Diller: Türkçe ve İngilizce listeler her zaman okunur. Almanca, Fransızca,
 Örneğin İtalyanca bir liste için önce Ayarlar > Dil > Italiano seçilmelidir.
 Bunun nedeni kısa sözcüklerdir: İtalyanca "con" ile Almanca "mit" gibi sözcükler
 başka dilde yanlış anlaşılabilir.
+Almancada noktasız yazılış da tanınır: "Saetze" ile "Sätze" aynı okunur.
 
 Dil ilk açılışta telefonun dilinden seçilir; tanıtım ekranından veya Ayarlar'dan
 her an değiştirilebilir. Kayıtlar dil değişince olduğu gibi kalır.
@@ -354,7 +355,7 @@ Bilerek bırakılanlar
     disk şifrelemesi korur; kilidi kırılmış (root) telefonda bu koruma zayıflar.
 
 Bunlar uygulamanın kendi testleridir, bağımsız bir güvenlik firmasının denetimi
-değildir. Bütün testler "npm test" ile yeniden çalıştırılabilir (177 test).
+değildir. Bütün testler "npm test" ile yeniden çalıştırılabilir (179 test).
 
 
 --------------------------------------------------------------------------------

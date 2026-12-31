@@ -5,6 +5,7 @@ import { FOOD_NAMES_INTL } from './foodNames';
 import { FOOD_WORDS } from './foodWords';
 import { lazyRecord } from './lazy';
 import { fold } from './text';
+import { umlauts } from './umlauts';
 
 /** Besin tablosu: USDA FoodData Central (CC0) + tariflerden hesaplanan Türk yemekleri (est). Değerler 100 g içindir. */
 export type Unit = 'portion' | 'piece' | 'slice' | 'tbsp' | 'tsp' | 'glass' | 'bowl' | 'cup' | 'can' | 'handful' | 'scoop' | 'leaf' | 'plate';
@@ -223,7 +224,7 @@ export const makeItem = (food: Food, g: number, raw = foodName(food), approx = f
 /** "250 gr tavuk göğsü, 1 tabak pilav ve ayran" → besinler. */
 export function splitFoods(text: string): string[] {
   const { split, glue } = lexicon();
-  const clean = text.replace(/[–—−]/g, '-').replace(/\u00a0/g, ' ');
+  const clean = umlauts(text).replace(/[–—−]/g, '-').replace(/\u00a0/g, ' ');
   return (glue ? clean.replace(glue, (m) => m.replace(/\s+/g, '\u0003').replace(/,/g, '\u0002')) : clean)
     .replace(/(\d),(\d)/g, '$1\u0002$2') // ondalık virgül
     .split(split)

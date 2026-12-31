@@ -11,7 +11,7 @@ export function scan() {
   const loose: string[] = [];
   const dynamic: string[] = [];
   for (const file of files('src')) {
-    const data = /i18n\/|exerciseNames|exerciseAliases|exerciseWords|foodNames|foodWords|markerNames|LanguagePicker|generated|src\/import\/|domain\/(foods|markers|foodPhoto|exerciseMatch|text|dates)\.ts|\.web\.ts/.test(file);
+    const data = /i18n\/|exerciseNames|exerciseAliases|exerciseWords|foodNames|foodWords|markerNames|umlauts|LanguagePicker|generated|src\/import\/|domain\/(foods|markers|foodPhoto|exerciseMatch|text|dates)\.ts|\.web\.ts/.test(file);
     const src = ts.createSourceFile(file, readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, true, file.endsWith('x') ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
     const visit = (n: ts.Node, inside: boolean) => {
       let wrapped = inside;

@@ -1,4 +1,5 @@
 import { fold } from '@/domain/text';
+import { umlauts } from '@/domain/umlauts';
 import { extraLang } from '@/i18n';
 import { lexicon } from './words';
 
@@ -12,7 +13,7 @@ export const tooLong = (s: string) => s.length > MAX_TEXT || s.split('\n', MAX_L
  * 15 basamaktan uzun sayılar da kısaltılır: sonsuza taşıp kayıtları bozamazlar.
  */
 export const tame = (s: string) =>
-  s.slice(0, MAX_TEXT).replace(/\d{16,}/g, (x) => x.slice(0, 15)).replace(/ {4,}/g, '   ').replace(/[^\S\n]{4,}/g, (x) => (x.includes('\t') ? '\t' : '   ')).split('\n', MAX_LINES).map((l) => l.slice(0, 1500)).join('\n');
+  umlauts(s.slice(0, MAX_TEXT)).replace(/\d{16,}/g, (x) => x.slice(0, 15)).replace(/ {4,}/g, '   ').replace(/[^\S\n]{4,}/g, (x) => (x.includes('\t') ? '\t' : '   ')).split('\n', MAX_LINES).map((l) => l.slice(0, 1500)).join('\n');
 
 const WEEKDAYS: Record<string, number> = {
   pazartesi: 0, sali: 1, carsamba: 2, persembe: 3, cuma: 4, cumartesi: 5, pazar: 6, pzt: 0, pts: 0, sal: 1, car: 2, per: 3, cum: 4, cmt: 5, cts: 5, paz: 6,

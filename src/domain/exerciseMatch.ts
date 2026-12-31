@@ -3,6 +3,7 @@ import { extraLang } from '@/i18n';
 import { EXERCISE_NAMES_TR } from './exerciseNames';
 import { EXERCISE_ALIASES_INTL } from './exerciseNamesIntl';
 import { EXTRA_WORDS } from './exerciseWords';
+import { umlauts } from './umlauts';
 import { fold } from './text';
 
 /** Yazım farklarını tek biçime indirir. fold() sonrası uygulanır. */
@@ -26,7 +27,7 @@ const DROP = new Set(['ile', 'the', 'with', 'a', 'and', 've', 'on', 'hareketi', 
 const single = (w: string) => (w.length > 3 && w.endsWith('s') && !/ss$|triceps|biceps|abs$/.test(w) ? w.slice(0, -1) : w);
 
 export function tokens(name: string): string[] {
-  let s = fold(name);
+  let s = fold(umlauts(name));
   const l = extraLang();
   if (l) {
     const x = EXTRA_WORDS[l];
