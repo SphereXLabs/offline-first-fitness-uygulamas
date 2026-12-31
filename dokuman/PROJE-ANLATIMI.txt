@@ -1,0 +1,498 @@
+﻿================================================================================
+ANTRENMAN DEFTERİ
+Projenin baştan sona anlatımı
+Sürüm 1.2.0 (yapı 3) · 29 Aralık 2026
+================================================================================
+
+İÇİNDEKİLER
+
+  1.  Proje nedir, kimin için
+  2.  Temel ilkeler
+  3.  Ekranlar ve özellikler
+  4.  Liste içe aktarma nasıl çalışır
+  5.  Fotoğraftan yemek tanıma
+  6.  Veriler nerede ve nasıl saklanır
+  7.  Teknik yapı
+  8.  Veritabanı
+  9.  Kullanılan içerik ve lisanslar
+  10. Gizlilik
+  11. Güvenlik testleri ve bulunan açıklar
+  12. Doğruluk ve hız ölçümleri
+  13. İsteğe bağlı reklam sistemi
+  14. Play Store'a çıkış
+  15. Projeyi çalıştırma ve derleme
+  16. Bilinen sınırlar ve denenmemiş noktalar
+  17. Senden beklenenler
+  18. Sözlük
+
+
+--------------------------------------------------------------------------------
+1. PROJE NEDİR, KİMİN İÇİN
+--------------------------------------------------------------------------------
+
+Antrenman Defteri; antrenman programını, yapılan setleri, öğünleri, takviyeleri,
+vücut ölçülerini ve kan testi sonuçlarını tek yerde tutan bir Android
+uygulamasıdır. Türkçe ve İngilizce kullanılabilir.
+
+Çözdüğü sorun şu: antrenör WhatsApp'tan bir liste gönderir, diyetisyen PDF verir,
+laboratuvar bir rapor basar. Bunların hepsi ayrı yerlerde kalır ve salonda
+kullanışsızdır. Uygulama bu listeleri okur, düzenli kayda çevirir ve her gün
+yapılacak işi ana ekranda gösterir.
+
+Hedef kullanıcı: spor yapan, elinde bir program olan veya kendi programını kuran,
+18 yaş üstü herkes. Daha önce benzer uygulama kullanmamış kişiler için ilk
+açılışta kısa bir tanıtım, her ekranda "?" düğmesiyle açılan bir kılavuz ve
+örnek verilerle gezme seçeneği vardır.
+
+Uygulama bir sağlık uygulaması gibi görünse de tıbbi cihaz değildir. Tanı koymaz,
+kan testi sonucunu yorumlamaz, tedavi veya beslenme tavsiyesi vermez.
+
+
+--------------------------------------------------------------------------------
+2. TEMEL İLKELER
+--------------------------------------------------------------------------------
+
+Çevrimdışı öncelik
+  Sunucu ve hesap yoktur. Kayıtlar telefondaki veritabanında durur. Uçak kipinde
+  bütün özellikler çalışır; internet yalnızca hareket listesini güncellemek,
+  MuscleWiki'yi tarayıcıda açmak ve istenirse reklam izlemek için gerekir.
+
+Onaysız kayıt yok
+  Okunan hiçbir liste kendiliğinden kaydedilmez. Uygulama ne okuduğunu gösterir,
+  emin olmadığı satırları işaretler, kullanıcı düzeltip kabul eder.
+
+Telif
+  MuscleWiki'nin videosu, görseli veya metni uygulamaya konmamıştır; yalnızca
+  tarayıcıda açılan bir bağlantı vardır. Gömülü bütün içerik açık lisanslıdır
+  (bkz. bölüm 9).
+
+Sade ve tek elle
+  Koyu tema, büyük düğmeler. Dokunulacak alanlar en az 42, ana düğmeler en az
+  48 birim yüksekliktedir.
+
+
+--------------------------------------------------------------------------------
+3. EKRANLAR VE ÖZELLİKLER
+--------------------------------------------------------------------------------
+
+Altta beş sekme vardır: Ana ekran, Program, Antrenman, Beslenme, İlerleme.
+
+ANA EKRAN
+  - Haftanın günleri; antrenman yapılan gün yeşile döner.
+  - Bugünkü antrenman ve hareketleri, tek dokunuşla başlatma.
+  - Beslenmenin günlük hedefle karşılaştırması.
+  - Günün takviyeleri, buradan işaretlenir.
+  - Yeni kullanıcı için "İlk adımlar" kartı (kapatılabilir).
+
+PROGRAM
+  - Hazır listeyi içe aktarma veya sıfırdan program kurma.
+  - Programın günleri haftanın günlerine bağlanabilir. Bağlanmazsa günler sırayla
+    döner.
+  - Her hareket için set, tekrar aralığı, hedef kilo, RIR, dinlenme ve not.
+  - Isınma, ana bölüm ve soğuma ayrımı; kardiyo için süre ve tempo.
+  - Birden fazla program tutulabilir, biri etkin olur.
+
+ANTRENMAN
+  - Her satır bir set. Geçen seferki kilo ve tekrar yanında hazır gelir.
+  - Set onaylanınca dinlenme sayacı başlar, telefon kilitliyken bildirim gelir.
+  - Program antrenman başlarken kopyalanır. Programı sonradan değiştirmek geçmiş
+    antrenmanları bozmaz.
+
+HAREKETLER
+  - 897 hareketin İngilizce ve Türkçe anlatımı, internetsiz.
+  - 226 hareketin gösterimi: 68'inde kısa video, 203'ünde çizim (bazılarında
+    ikisi birden). Diğerlerinde çalışan kasları gösteren harita ve yazılı anlatım.
+  - Türkçe veya İngilizce arama; ev, salon, kas, favori ve kardiyo süzgeçleri.
+  - Kendi hareketini ekleme, MuscleWiki sayfası sabitleme.
+
+BESLENME
+  - "250 gr tavuk göğsü, 1 tabak pilav" yazılınca besinler tanınır; kalori,
+    protein, karbonhidrat ve yağ hesaplanır.
+  - 298 besinlik gömülü tablo (Türk yemekleri dahil), kullanıcı besini ekleme.
+  - Gram, adet, dilim, kaşık, bardak, tabak, porsiyon ölçüleri. Gram yazılmadıysa
+    ortalama porsiyon varsayılır ve ≈ işaretiyle gösterilir.
+  - Düzenli öğün, aralıklı oruç, tek öğün veya özel düzen; günlük hedefler.
+  - Sık yenen öğünler için şablon.
+  - Tabağın fotoğrafından yemek tahmini (bkz. bölüm 5).
+
+TAKVİYE (SUPPLEMENT)
+  - Günün ilk/ana öğünü, antrenman öncesi, antrenman sonrası, yatmadan önce
+    olmak üzere dört zaman dilimine göre günlük liste.
+  - Zaman dilimi başına bir yerel hatırlatma.
+  - Aynı içerik iki üründe geçiyorsa düzenlenebilir bir not. Bu bir tavsiye
+    değildir.
+
+İLERLEME
+  - Kilo, yağ oranı, boyun, göğüs, bel, kalça, kol ve bacak ölçüleri, grafik.
+  - Kan testi arşivi: test ekleme, rapor içe aktarma, iki testi yan yana koyma.
+    Raporun kendi referans aralığı aynen gösterilir, yorum yapılmaz.
+  - Bitmiş antrenmanların set set geçmişi.
+
+AYARLAR
+  - Dil, uygulama rengi, kılavuz, tanıtım, örnek veriler.
+  - Yedek alma, paylaşma, geri yükleme.
+  - İçe aktarılan belgelerin metni, hareket kütüphanesini güncelleme.
+  - Kaynaklar ve lisanslar.
+
+
+--------------------------------------------------------------------------------
+4. LİSTE İÇE AKTARMA NASIL ÇALIŞIR
+--------------------------------------------------------------------------------
+
+  1. Metin yapıştırılır, fotoğraf çekilir/seçilir veya PDF açılır.
+  2. Fotoğraftaki yazı telefonda okunur (Google ML Kit, cihaz üstü sürüm).
+     PDF'in yazısı varsa doğrudan alınır, taranmışsa sayfa görüntüsünden okunur.
+     Eğik çekilmiş tabloların satırları düzeltilerek birleştirilir.
+  3. Belgenin türü tahmin edilir: antrenman, beslenme veya kan testi.
+  4. Kural tabanlı okuyucu satırları ayırır:
+       Antrenman  gün adı, hareket, set, tekrar, kilo, dinlenme, RIR, süre
+       Beslenme   öğün, saat, besinler, miktar, günlük hedef
+       Kan testi  tarih, ölçüm adı, değer, birim, referans aralığı
+  5. Hareket adı kütüphanedekiyle eşleştirilir ("incline db press" → Eğimli
+     Dambıl Press). Eşleşme zayıfsa satır işaretlenir.
+  6. Kullanıcı kontrol eder, düzeltir ve kabul eder.
+  7. Kayıt oluşur. Antrenman listesi günlük programa dönüşür.
+
+Belgenin kendisi değil, okunan metin saklanır. Yapay zekâ servisine veya başka
+bir sunucuya hiçbir şey gönderilmez.
+
+
+--------------------------------------------------------------------------------
+5. FOTOĞRAFTAN YEMEK TANIMA
+--------------------------------------------------------------------------------
+
+Uygulamanın içinde yaklaşık 63 MB'lık bir görüntü modeli (SigLIP 2) vardır. Model
+fotoğrafı sayılara çevirir, bu sayılar önceden hazırlanmış yemek etiketleriyle
+karşılaştırılır ve en yakın yemekler sıralanır. Kullanıcı tabakta olanları
+seçer.
+
+Gram fotoğraftan ÖLÇÜLMEZ. Ortalama bir porsiyon yazılır, gerçek miktarı
+kullanıcı girer; kalori ve besin değerleri buna göre hesaplanır.
+
+
+--------------------------------------------------------------------------------
+6. VERİLER NEREDE VE NASIL SAKLANIR
+--------------------------------------------------------------------------------
+
+  - Bütün kayıtlar uygulamanın telefondaki özel alanında, SQLite veritabanındadır.
+  - Android'in otomatik bulut yedeği kapalıdır; sağlık kayıtları Google hesabına
+    kopyalanmaz.
+  - Ayarlar'dan tek dokunuşla bir JSON yedek dosyası alınır. Dosya paylaşılabilir
+    veya seçilen klasöre yazılabilir.
+  - Geri yükleme bütün kayıtların yerine geçer. Dosyada tek bir hata bile varsa
+    işlem iptal olur ve eldeki kayıtlar değişmez.
+  - Yedek dosyası ŞİFRESİZDİR ve kan testlerini de içerir. Güvenilen bir yerde
+    saklanmalıdır.
+  - Uygulama silinirse kayıtlar da silinir. Yedek alınmadıysa geri getirilemez.
+
+
+--------------------------------------------------------------------------------
+7. TEKNİK YAPI
+--------------------------------------------------------------------------------
+
+  Expo SDK 58, React Native 0.88, React 19, TypeScript
+  expo-router      ekranlar ve geçişler
+  expo-sqlite      veritabanı
+  expo-notifications  yalnızca telefonda kurulan bildirimler (uzaktan bildirim yok)
+  Yerel modül (Kotlin)  ML Kit yazı okuma, PdfBox PDF okuma, ONNX Runtime görüntü
+  AdMob            yalnızca isteğe bağlı ödüllü reklam
+
+Klasörler
+  src/app          ekranlar
+  src/components   ortak arayüz parçaları
+  src/db           veritabanı, şema, sorgular
+  src/domain       hesaplar, eşleştirme, tarih/sayı, kılavuz metni
+  src/import       metinden program, beslenme listesi ve tahlil okuyucuları
+  src/services     yedek, bildirim, kütüphane, reklam, dosya seçimi
+  src/i18n         Türkçe/İngilizce metinler
+  modules          Android'e özgü okuma modülü
+  assets           hareketler, besinler, görseller
+  tests            testler
+  scripts          veri hazırlama, yayın ve denetim betikleri
+  yayin            Play Store dosyaları
+  dokuman          bu belge
+
+Arayüz verileri doğrudan veritabanından canlı izler: bir kayıt değişince ilgili
+ekran kendiliğinden yenilenir. Yazma işlemleri sıraya alınır ve bir bütün olarak
+uygulanır; yarım kalan kayıt oluşmaz.
+
+
+--------------------------------------------------------------------------------
+8. VERİTABANI
+--------------------------------------------------------------------------------
+
+  Antrenman   exercise, program, program_day, program_block
+              workout, workout_item, workout_set
+  Beslenme    nutrition_target, food, meal_plan, meal_plan_item,
+              meal_template, meal_log
+  Takviye     supplement, supplement_timing, supplement_ingredient,
+              supplement_log, overlap_note
+  İlerleme    body_entry, lab_marker, lab_test, lab_result
+  Diğer       import_doc (okunan belge metni), setting (ayarlar)
+
+Şema sürümlüdür (şu an 2). Uygulama güncellenince eski kayıtlar sırayla yeni
+yapıya taşınır. Eski sürümden alınan yedek yeni sürüme yüklenebilir.
+
+
+--------------------------------------------------------------------------------
+9. KULLANILAN İÇERİK VE LİSANSLAR
+--------------------------------------------------------------------------------
+
+  Hareket metinleri      free-exercise-db            The Unlicense (kamu malı)
+  Hareket videoları      wger, Goulart               CC BY-SA 4.0
+  Hareket çizimleri      Everkinetic                 CC BY-SA 4.0
+  Kas haritası           react-native-body-highlighter   MIT
+  Türkçe anlatımlar      OPUS-MT makine çevirisi, sık hareketler elle   CC BY 4.0
+  Besin değerleri        USDA FoodData Central       CC0
+                         (Türk yemekleri tariflerden hesaplandı)
+  Yemek modeli           SigLIP 2                    Apache-2.0
+  Yemek örnekleri        TurkishFoods-25             Apache-2.0
+  Görüntü motoru         ONNX Runtime                MIT
+  PDF okuma              PdfBox-Android              Apache-2.0
+  Yazı okuma             Google ML Kit               Google şartları
+  Reklam                 Google Mobile Ads           Google şartları
+  Yazı tipi              Barlow Condensed            SIL OFL 1.1
+
+Video ve çizimlerin kaynağı her gösterimin altında ve Ayarlar > Hakkında'da
+yazar; lisans bunu şart koşar. free-exercise-db'nin FOTOĞRAFLARI kullanılmaz,
+çünkü hak sahipliği belirsizdir.
+
+
+--------------------------------------------------------------------------------
+10. GİZLİLİK
+--------------------------------------------------------------------------------
+
+Telefondan çıkan her şey bu listededir:
+
+  1. İlk kurulumda ve istenince GitHub'dan hareket listesi indirilir. GitHub
+     yalnızca IP adresini görür, kayıt gönderilmez.
+  2. Kullanıcı dokununca MuscleWiki araması veya kaynak sayfası tarayıcıda açılır.
+  3. Kullanıcı "Reklamı izle"ye basarsa Google; IP adresini, cihaz tanımlayıcısını,
+     reklamla etkileşimi ve tanılama bilgisini işler.
+  4. Kullanıcı yedeği kendisi paylaşırsa dosya seçtiği yere gider.
+
+Antrenman, beslenme, ölçü, takviye ve kan testi kayıtları bunların hiçbirinde
+gönderilmez (4. madde dışında; orada kararı kullanıcı verir).
+
+ML Kit ve ONNX Runtime kütüphanelerinin kendi üreticilerine kullanım ölçümü
+gönderen parçaları uygulamadan çıkarılmıştır.
+
+Uygulamanın istediği izinler: internet, ağ durumu, kamera, bildirim, titreşim,
+yeniden başlatmada hatırlatıcıları kurma, uyanık kalma, ön plan hizmeti.
+Kameraya ve bildirime kullanıcı ayrıca onay verir. Kütüphanelerin eklediği reklam
+kimliği ve telefon markalarına özel simge izinleri gibi gereksiz izinler
+çıkarılmıştır.
+
+
+--------------------------------------------------------------------------------
+11. GÜVENLİK TESTLERİ VE BULUNAN AÇIKLAR
+--------------------------------------------------------------------------------
+
+Ne denendi
+  - SQL enjeksiyonu: ad, not, birim ve belge alanlarına saldırı metinleri.
+  - Kurcalanmış yedek dosyası: yanlış türde değer, bozuk tarih, sahte bağlantı,
+    olmayan kayda bağ, fazladan tablo ve sütun, prototip kirletme.
+  - İnternetten gelen hareket listesinin bozuk, eksik veya dev boyutta olması.
+  - Uygulamayı kilitlemeye çalışan uzun ve tuhaf metinler, 3.000 rastgele metin.
+  - Başka uygulamalardan gelebilecek 22 bozuk bağlantı.
+  - Kaynak kodda parola, anahtar, kişisel e-posta, şifresiz (http) adres,
+    beklenmeyen ağ çağrısı ve günlük kaydı taraması.
+  - Derlenmiş uygulamanın izinleri, dışa açık parçaları ve ölçüm göndericileri.
+  - Kullanılan kütüphanelerin bilinen açıkları (npm audit).
+
+Bulunan ve düzeltilen açıklar
+  1. Kilitlenme: içinde uzun boşluk dizisi olan bir liste, okuyucuyu dakikalarca
+     meşgul edebiliyordu. Bütün okuyuculara girdi sınırı kondu.
+  2. Çökme: başka bir uygulama, bozuk bir bağlantıyla içe aktarma ekranını
+     çökertebiliyordu. Bağlantı değerleri artık denetleniyor.
+  3. Sahte bağlantı: kurcalanmış bir yedek, "MuscleWiki'de Gör" düğmesini başka
+     bir adrese yönlendirebilirdi. Artık yalnızca musclewiki.com açılıyor.
+  4. Bozuk yedek: sayı yerine metin içeren yedek kabul ediliyor, ekranları
+     sonradan bozabiliyordu. Her değer artık türüne göre denetleniyor.
+  5. Kalan kopyalar: seçilen fotoğraf ve PDF'lerin (tahlil olabilir) geçici
+     kopyaları telefonda kalıyordu. Artık her açılışta siliniyor.
+  6. Sonsuz sayı: "1/0 gr" veya yüzlerce basamaklı bir sayı hesapları
+     bozabiliyordu.
+  7. Dev PDF ve görüntüler için boyut ve bellek sınırı kondu; okuma modülü
+     yalnızca uygulamanın geçici klasöründeki dosyaları açabiliyor.
+  8. Kullanılmayan 18 izin uygulamadan çıkarıldı.
+  9. Açılışta kapanma: reklam kütüphanesi eklenince uygulama öykünücüde hiç
+     açılmadı. Neden, derleme sırasındaki kod küçültmenin gerekli bir sınıfı
+     silmesiydi. Koruma kuralı ve testi eklendi.
+ 10. İmza: yayın komutu mağaza paketini yükleme anahtarı yerine deneme
+     anahtarıyla imzalıyordu; komutun son denetimi yakaladı. Düzeltildi.
+ 11. Reklam ekranı internet yokken "onay verilmedi" diyordu; bozuk belge de
+     ham teknik hata gösteriyordu. İkisi de anlaşılır metne çevrildi.
+ 12. İngilizce hareket listesindeki "Ev/Salon" etiketleri Türkçe kalıyordu.
+
+Android öykünücüsünde denenenler
+  - Açılış, yedek geri yükleme, 250 rastgele dokunma, 8 bozuk bağlantı.
+  - Dört zararlı PDF (iç içe nesne, sonsuz döngü, aşırı ince sayfa, çöp veri):
+    hiçbiri uygulamayı kapatmadı veya kilitlemedi.
+  - Geçici belge kopyalarının açılışta silindiği doğrulandı.
+  - Reklam düğmesi: internet yokken uyarı verdi, uygulama çalışmaya devam etti.
+
+Bilerek bırakılanlar
+  - npm audit 8 uyarı daha gösteriyor (2 yüksek, 6 orta). Üç kütüphane
+    (css-select, css-what, domutils) çizim paketinin kullanılmayan bir bölümünde
+    ve uygulamaya girmiyor; minimatch yalnızca derleme aracında. Diğer satırlar
+    bunları içeren üst paketler.
+  - Yedek dosyası şifrelenmiyor; uygulama bunu ekranda söylüyor.
+  - Veritabanı ayrıca şifrelenmiyor. Android'in uygulama alanı ve telefonun kendi
+    disk şifrelemesi korur; kilidi kırılmış (root) telefonda bu koruma zayıflar.
+
+Bunlar uygulamanın kendi testleridir, bağımsız bir güvenlik firmasının denetimi
+değildir. Bütün testler "npm test" ile yeniden çalıştırılabilir (98 test).
+
+
+--------------------------------------------------------------------------------
+12. DOĞRULUK VE HIZ ÖLÇÜMLERİ
+--------------------------------------------------------------------------------
+
+Örnek listelerde okuma doğruluğu
+  Antrenman: hareket adı, set/tekrar     171 / 171
+  Besin satırı: besin                     89 / 89
+  Besin satırı: gram                      36 / 36
+  Beslenme listesi: besin                 74 / 74
+  Kan testi: değer ve birim               60 / 60
+  Kan testi: referans aralığı             49 / 49
+
+  Bu örnekler geliştirme sırasında elle yazıldı ve okuyucu onlara göre
+  düzeltildi. Gerçek hayattaki listelerde oran daha düşük olacaktır; onay ekranı
+  bu yüzden vardır.
+
+Fotoğraftan yemek tahmini (gerçek test fotoğrafları)
+                                ilk tahmin   ilk üçte
+  Türk yemekleri (176 fotoğraf)   %85,8       %93,8
+  Food-101 (54 fotoğraf)          %92,6       %98,1
+
+Süreler (geliştirme bilgisayarında; telefonda daha uzun sürer)
+  İlk açılışta kütüphaneyi kurma          29 ms
+  Üç yıllık geçmişi listeleme              3 ms
+  Hareket arama                            1 ms
+  Üç yıllık yedeği alma / yükleme         45 ms / 265 ms
+  Üç yıllık yedeğin boyutu                2,7 MB
+
+
+--------------------------------------------------------------------------------
+13. İSTEĞE BAĞLI REKLAM SİSTEMİ
+--------------------------------------------------------------------------------
+
+Nasıl çalışır
+  - Uygulamada kendiliğinden çıkan reklam, afiş veya geçiş reklamı YOKTUR.
+  - Ayarlar > Uygulama rengi ekranında "Reklamı izle" düğmesi vardır.
+  - Kullanıcı reklamı sonuna kadar izlerse dört yeni vurgu rengi (bakır, turkuaz,
+    mor, pembe) 7 gün açılır. Yeniden izlerse süre eklenir, en çok 30 gün birikir.
+  - Yarıda kapatırsa, reklam yoksa veya onay vermezse hiçbir şey kaybetmez.
+  - Bütün özellikler reklamsız kullanılabilir.
+
+Neden "bize destek ol" yazmıyor
+  AdMob'un ödüllü reklam kuralları, işletmeyi desteklemek için reklam izlemeye
+  çağıran ifadeyi yasaklı örnek olarak verir. Ekranda bu yüzden yalnızca ne
+  izleneceği ve karşılığında ne açılacağı yazar. Geliştirici reklam gelirini yine
+  alır; değişen yalnızca anlatım biçimidir.
+
+Koruma önlemleri
+  - Reklam kütüphanesinin kodu düğmeye basılana dek çağrılmaz.
+  - Avrupa'da gereken onay, reklam sistemi başlatılmadan önce alınır.
+  - Yalnızca kişiselleştirilmemiş reklam istenir ve reklam kimliği kullanılmaz.
+    Bunun bedeli, reklam başına gelirin daha düşük olabilmesidir.
+  - Reklam ağına hiçbir kullanıcı kaydı verilmez.
+  - Deneme derlemeleri her zaman Google'ın test reklamını kullanır; gerçek
+    kimlikle deneme yapmak AdMob hesabını tehlikeye atar.
+  - Mağaza derlemesinde kimlik girilmemişse yayın komutu durur.
+
+
+--------------------------------------------------------------------------------
+14. PLAY STORE'A ÇIKIŞ
+--------------------------------------------------------------------------------
+
+Hazır olanlar (yayin klasöründe)
+  REHBER.md       adım adım yayın rehberi
+  magaza-tr.md    Türkçe mağaza metinleri
+  magaza-en.md    İngilizce mağaza metinleri
+  FORMLAR.md      Play Console formlarının yanıtları
+  gizlilik.html   Türkçe ve İngilizce gizlilik politikası sayfası
+  gorseller       simge, tanıtım görselleri, ekran görüntüleri
+
+Komutlar
+  npm run release:site    gizlilik sayfasını ve app-ads.txt dosyasını hazırlar
+  npm run release:key     imza anahtarını proje klasörünün dışına üretir
+  npm run release:config  yayın bilgilerinin tam olup olmadığını söyler
+  npm run release         testler, derleme, imza ve son denetim; .aab üretir
+  Kendi bilgisayarına Android araçları kurmadan derlemek için Expo'nun bulut
+  derlemesi de hazırdır (eas.json).
+
+Özet sıra
+  1. Play Console ve AdMob hesabı aç.
+  2. release.config.json dosyasını doldur.
+  3. Gizlilik sayfasını internette yayınla.
+  4. .aab dosyasını üret.
+  5. Mağaza sayfasını ve formları doldur.
+  6. Kapalı test yap. 13 Kasım 2023'ten sonra açılan kişisel hesaplarda en az
+     12 kişinin 14 gün kesintisiz testte kalması gerekir.
+  7. Üretime erişim için başvur.
+
+Teknik şartlar: uygulama Android 16'yı (API 36) hedefler ve 16 KB bellek sayfası
+kullanan telefonlarla uyumludur. İkisi de Play'in istediği şartlardır.
+
+
+--------------------------------------------------------------------------------
+15. PROJEYİ ÇALIŞTIRMA VE DERLEME
+--------------------------------------------------------------------------------
+
+  npm install          bağımlılıkları kurar
+  npm run android      telefona veya öykünücüye geliştirme sürümü kurar
+                       (JDK 17 ve Android SDK gerekir)
+  npm run web          tarayıcıda hızlı önizleme (fotoğraf, PDF, bildirim yok)
+  npm run check        tür denetimi ve bütün testler
+  npm run bench        okuma doğruluğu ve süre ölçümleri
+  npm run check-release   derlenmiş uygulamanın izin ve gizlilik denetimi
+
+
+--------------------------------------------------------------------------------
+16. BİLİNEN SINIRLAR VE DENENMEMİŞ NOKTALAR
+--------------------------------------------------------------------------------
+
+  - Uygulama henüz gerçek bir telefonda denenmedi. Fotoğraf okuma, yemek tanıma
+    hızı ve kilit ekranı bildirimi telefonda kontrol edilmelidir.
+  - Gerçek bir reklam gösterimi denenmedi. Reklam akışı sahte bir reklam
+    sistemiyle test edildi; gerçek gösterim için AdMob hesabı gerekir.
+  - Mağaza paketi (.aab) gerçek kimliklerle ve senin anahtarınla üretilmedi.
+    Expo bulut derlemesi de denenmedi.
+  - Türkçe anlatımların çoğu makine çevirisidir ve ekranda belirtilir.
+  - El yazısı listeler güvenilir okunmaz.
+  - Yalnızca Android içindir; iPhone sürümü yoktur.
+  - Renk ödülünün süresi telefon saatine göre sayılır; saatini değiştiren biri
+    süreyi uzatabilir. Ödül yalnızca renk olduğu için sorun sayılmadı.
+  - Play ve AdMob kuralları değişebilir. Yayından hemen önce REHBER.md
+    içindeki resmi sayfalara bakılmalıdır.
+
+
+--------------------------------------------------------------------------------
+17. SENDEN BEKLENENLER
+--------------------------------------------------------------------------------
+
+  - Play Console hesabı ve kimlik doğrulaması.
+  - AdMob hesabı; uygulama kimliği ve ödüllü reklam birimi kimliği.
+  - Gizlilik sayfasında görünecek geliştirici adı ve iletişim e-postası.
+  - Gizlilik sayfası için herkese açık bir internet adresi.
+  - Paket adı kararı: com.antrenmandefteri.app. İlk yüklemeden sonra
+    değiştirilemez.
+  - Yeni kişisel hesapsa 12 test kullanıcısı.
+  - Gerçek bir telefonda son deneme (yayin/REHBER.md, 7. adım).
+
+
+--------------------------------------------------------------------------------
+18. SÖZLÜK
+--------------------------------------------------------------------------------
+
+  AAB            Play Store'a yüklenen uygulama paketi
+  APK            Telefona doğrudan kurulabilen uygulama dosyası
+  AdMob          Google'ın uygulama içi reklam hizmeti
+  app-ads.txt    Reklam alanını kimin satabileceğini söyleyen küçük web dosyası
+  Manifest       Uygulamanın izinlerini ve parçalarını bildiren Android dosyası
+  Ödüllü reklam  Kullanıcının isteyerek izlediği, karşılığında bir şey açan reklam
+  RIR            Sette tükenişe kaç tekrar kala bırakıldığı
+  SQLite         Telefonun içinde dosya olarak duran veritabanı
+  İmza anahtarı  Uygulamanın gerçekten geliştiriciden geldiğini kanıtlayan dosya

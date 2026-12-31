@@ -1,0 +1,14 @@
+// release.mjs bunu -I ile verir: yayın derlemesini yükleme anahtarıyla imzalar.
+// Yol ve parola ortam değişkeninden gelir; komut satırında veya projede görünmez.
+allprojects { project ->
+  project.plugins.withId('com.android.application') {
+    project.androidComponents.finalizeDsl { android ->
+      def upload = android.signingConfigs.create('upload')
+      upload.storeFile = new File(System.getenv('ANTRENMAN_STORE_FILE'))
+      upload.storePassword = System.getenv('ANTRENMAN_STORE_PASSWORD')
+      upload.keyAlias = 'yukleme'
+      upload.keyPassword = System.getenv('ANTRENMAN_STORE_PASSWORD')
+      android.buildTypes.getByName('release').signingConfig = upload
+    }
+  }
+}

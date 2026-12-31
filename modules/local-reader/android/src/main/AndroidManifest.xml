@@ -1,0 +1,11 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+  <application>
+    <!-- ML Kit, kullanım ölçümlerini Google'a gönderen bir taşıyıcıyla gelir. Taşıyıcı kaldırılır:
+         metin tanıma aynen çalışır, cihazdan hiçbir ölçüm çıkmaz. -->
+    <service android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery" tools:node="remove" />
+    <service android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService" tools:node="remove" />
+    <receiver android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver" tools:node="remove" />
+    <!-- ONNX Runtime da açılışta kendi ölçüm göndericisini başlatır; kaldırılınca model aynen çalışır, gönderici hiç kurulmaz. -->
+    <provider android:name="ai.onnxruntime.TelemetryInitializer" android:authorities="${applicationId}.onnxruntime_telemetry_initializer" tools:node="remove" />
+  </application>
+</manifest>

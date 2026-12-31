@@ -1,0 +1,7 @@
+{
+  "cli": { "appVersionSource": "local" },
+  "build": {
+    "store": { "android": { "buildType": "app-bundle" }, "env": { "ANTRENMAN_STORE": "1" } },
+    "test": { "distribution": "internal", "android": { "buildType": "apk" } }
+  }
+}
