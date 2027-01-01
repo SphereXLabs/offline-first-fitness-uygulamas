@@ -17,10 +17,10 @@ module.exports = ({ config }) => {
     ],
     extra: {
       ...config.extra,
-      // Mağaza derlemesinde kimlik yoksa özellik hiç gösterilmez
-      rewardedUnit: real ? release.rewardedAdUnitId : store || adFree ? null : TEST.unit,
+      // Mağaza derlemesinde kimlik yoksa özellik hiç gösterilmez. Boş değer '' olmalı: Expo null değeri {} yapar
+      rewardedUnit: real ? release.rewardedAdUnitId : store || adFree ? '' : TEST.unit,
       testAds: !real,
-      privacyUrl: release.privacyPolicyUrl || null,
+      privacyUrl: release.privacyPolicyUrl || '',
     },
   };
 };

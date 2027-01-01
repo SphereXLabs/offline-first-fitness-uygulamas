@@ -10,10 +10,10 @@ import Constants from 'expo-constants';
  */
 export type AdResult = 'earned' | 'closed' | 'empty' | 'consent';
 
-const extra = Constants.expoConfig?.extra as { rewardedUnit: string | null; testAds: boolean; privacyUrl: string | null } | undefined;
+const extra = Constants.expoConfig?.extra as { rewardedUnit: string; testAds: boolean; privacyUrl: string } | undefined;
 export const adsAvailable = !!extra?.rewardedUnit;
 export const testAds = !!extra?.testAds;
-export const privacyUrl = extra?.privacyUrl ?? null;
+export const privacyUrl = extra?.privacyUrl || null;
 
 const LOAD_TIMEOUT = 25_000;
 type Lib = typeof import('react-native-google-mobile-ads');
@@ -42,7 +42,7 @@ export async function watchRewarded(): Promise<AdResult> {
       ready = true;
     }
     return await new Promise<AdResult>((resolve) => {
-      const ad = lib.RewardedAd.createForAdRequest(extra!.rewardedUnit!, { requestNonPersonalizedAdsOnly: true });
+      const ad = lib.RewardedAd.createForAdRequest(extra!.rewardedUnit, { requestNonPersonalizedAdsOnly: true });
       let earned = false;
       const finish = (r: AdResult) => {
         clearTimeout(timer);

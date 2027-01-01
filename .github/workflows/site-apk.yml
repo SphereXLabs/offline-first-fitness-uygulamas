@@ -39,6 +39,10 @@ jobs:
         env:
           NODE_ENV: production
       - run: npm run check-release
+      - name: Pakette reklam kapalı mı
+        run: |
+          unzip -p android/app/build/outputs/apk/release/app-release.apk assets/app.config |
+            node -e "const e=JSON.parse(require('fs').readFileSync(0,'utf8')).extra;if(e.rewardedUnit!==''){console.error('✗ Reklam açık kalmış');process.exit(1)}console.log('✓ Reklamsız')"
       - uses: actions/upload-artifact@v4
         with:
           name: imzasiz

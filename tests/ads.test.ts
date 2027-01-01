@@ -117,7 +117,7 @@ describe('reklam ayarları', () => {
     expect(config(false, REAL).extra).toMatchObject({ testAds: true });
     expect(config(true, REAL).extra).toMatchObject({ rewardedUnit: 'ca-app-pub-1/3', testAds: false });
     expect(config(true, REAL).plugins[0][1]).toMatchObject({ androidAppId: 'ca-app-pub-1~2', delayAppMeasurementInit: true });
-    expect(config(true, {}).extra.rewardedUnit).toBeNull();
+    expect(config(true, {}).extra.rewardedUnit).toBe('');
   });
   it('SDK tek dosyadan kullanılır; ekran yalnızca renk ekranıdır', () => {
     expect(files('src').filter((f) => /google-mobile-ads/.test(readFileSync(f, 'utf8')))).toEqual(['src/services/ads.ts']);
@@ -130,7 +130,8 @@ describe('reklam ayarları', () => {
   it('reklamsız (site) derlemede reklam birimi yoktur ve ekranlar reklamı koşula bağlar', () => {
     const require = createRequire(import.meta.url);
     process.env.ANTRENMAN_REKLAMSIZ = '1';
-    try { expect(require('../app.config.js')({ config: { plugins: [] } }).extra.rewardedUnit).toBeNull(); } finally { delete process.env.ANTRENMAN_REKLAMSIZ; }
+    // Uygulamaya giren hâli: Expo'nun kendi dönüşümünden geçmiş ayar
+    try { expect(require('expo/config').getConfig(process.cwd(), { isPublicConfig: true, skipSDKVersionRequirement: true }).exp.extra.rewardedUnit).toBe(''); } finally { delete process.env.ANTRENMAN_REKLAMSIZ; }
     for (const f of ['src/app/colors.tsx', 'src/app/settings.tsx', 'src/app/guide.tsx', 'src/app/_layout.tsx']) expect(readFileSync(f, 'utf8')).toMatch(/adsAvailable (&&|\|\||\?)/);
     expect(activeAccent('pink', Infinity, NOW)).toBe('pink');
   });

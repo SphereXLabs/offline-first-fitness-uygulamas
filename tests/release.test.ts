@@ -40,6 +40,7 @@ describe('yayın denetimi', () => {
     expect(flow).toMatch(/^on: workflow_dispatch$/m);
     expect(flow).toContain("ANTRENMAN_REKLAMSIZ: '1'");
     expect(flow).toContain('--draft');
+    expect(flow).toContain("e.rewardedUnit!==''");
     const [derle, imzala] = flow.split(/^  imzala:$/m);
     expect(derle).not.toContain('secrets.');
     expect(imzala).not.toMatch(/npm ci|gradlew/);

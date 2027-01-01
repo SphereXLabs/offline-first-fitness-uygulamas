@@ -337,6 +337,10 @@ Bulunan ve düzeltilen açıklar
  11. Reklam ekranı internet yokken "onay verilmedi" diyordu; bozuk belge de
      ham teknik hata gösteriyordu. İkisi de anlaşılır metne çevrildi.
  12. İngilizce hareket listesindeki "Ev/Salon" etiketleri Türkçe kalıyordu.
+ 13. Reklamsız derlemede reklam yazıları yine görünüyordu: Expo boş ayarı başka
+     bir değere çeviriyordu. Düzeltildi, derleme akışı artık paketi de denetliyor.
+ 14. Çok satırlı (1500) fotoğraf metnini birleştirme yaklaşık 2,3 saniyeden 0,3
+     saniyeye indi.
 
 Android öykünücüsünde denenenler
   - Açılış, yedek geri yükleme, 250 rastgele dokunma, 8 bozuk bağlantı.

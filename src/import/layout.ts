@@ -13,14 +13,23 @@ function skew(cells: Cell[], start: number): [number, number] {
     if (b.x <= a.x + a.w * 0.9 || Math.abs(b.cy - a.cy - start * dx) > 4 * Math.min(a.h, b.h)) continue;
     pairs.push([dx, b.cy - a.cy, (a.cy + b.cy) / 2 - 0.5, Math.min(a.h, b.h)]);
   }
+  // Arama yüzlerce eğimi bütün çiftlerle dener; düz sayı dizileri ve erken vazgeçme uzun sayfayı hızlandırır, sonucu değiştirmez
+  const n = pairs.length, flat = new Float64Array(n * 4);
+  pairs.forEach((p, j) => flat.set(p, j * 4));
   let best: [number, number] = [start, 0], top = -1;
   for (let i = -16; i <= 16; i++) for (let k = -8; k <= 8; k++) {
     const s = start + i * 0.0025, d = k * 0.01;
-    let score = 0;
-    for (const [dx, dy, y, h] of pairs) score += Math.max(0, 1 - Math.abs(dy - (s + d * y) * dx) / (0.5 * h));
     // Eşit durumda yazının kendi eğimine yakın olan kazanır; yoksa komşu satıra kayabilir
-    score *= 1 - 0.012 * Math.abs(i) - 0.012 * Math.abs(k);
-    if (score > top) { top = score; best = [s, d]; }
+    const weight = 1 - 0.012 * Math.abs(i) - 0.012 * Math.abs(k);
+    const need = top / weight - 1e-6;
+    let score = 0, j = 0;
+    // Bir çift en çok 1 puan getirir: kalanların hepsi tam uysa bile en iyiyi geçemiyorsa bırak
+    for (; j < n; j++) {
+      if ((j & 63) === 0 && score + (n - j) < need) break;
+      const o = j * 4, e = 1 - Math.abs(flat[o + 1] - (s + d * flat[o + 2]) * flat[o]) / (0.5 * flat[o + 3]);
+      if (e > 0) score += e;
+    }
+    if (j === n && score * weight > top) { top = score * weight; best = [s, d]; }
   }
   return best;
 }
