@@ -17,7 +17,8 @@ export default function Colors() {
   const { accent, colorsUntil, mainDb, applyAccent } = useApp();
   const [busy, setBusy] = useState(false);
   const now = Date.now();
-  const open = isOpen(colorsUntil, now);
+  // Reklamsız derlemede bütün renkler açıktır ve reklamdan hiç söz edilmez
+  const open = !adsAvailable || isOpen(colorsUntil, now);
 
   const choose = async (a: Accent) => {
     if (a !== 'yellow' && !open) return notify(t('Bu renk kapalı'), t('Aşağıdaki reklamı izlersen tüm renkler {0} gün açılır.', REWARD_DAYS));
@@ -45,7 +46,7 @@ export default function Colors() {
     <Screen>
       <Stack.Screen options={{ title: t('Uygulama rengi') }} />
       <Card>
-        <T color={C.dim}>{open ? t('Tüm renkler açık. Kalan süre: {0} gün.', daysLeft(colorsUntil, now)) : t('Sarı her zaman açık. Diğer renkler isteğe bağlı bir reklamla açılır.')}</T>
+        {adsAvailable && <T color={C.dim}>{open ? t('Tüm renkler açık. Kalan süre: {0} gün.', daysLeft(colorsUntil, now)) : t('Sarı her zaman açık. Diğer renkler isteğe bağlı bir reklamla açılır.')}</T>}
         <Wrap>
           {(Object.keys(ACCENTS) as Accent[]).map((a) => {
             const locked = a !== 'yellow' && !open;
@@ -71,7 +72,7 @@ export default function Colors() {
           {testAds && <T v="small">{t('Deneme sürümü: Google\'ın test reklamı gösterilir.')}</T>}
         </Card>
       )}
-      <T v="small">{t('Uygulamanın bütün özellikleri reklamsız ve ücretsizdir. Bu ekran dışında hiçbir yerde reklam çıkmaz.')}</T>
+      {adsAvailable && <T v="small">{t('Uygulamanın bütün özellikleri reklamsız ve ücretsizdir. Bu ekran dışında hiçbir yerde reklam çıkmaz.')}</T>}
     </Screen>
   );
 }

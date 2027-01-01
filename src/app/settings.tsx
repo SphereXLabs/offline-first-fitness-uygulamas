@@ -10,7 +10,7 @@ import { accentName } from '@/domain/accents';
 import { fmtDay, toDay } from '@/domain/dates';
 import { useApp } from '@/hooks/app';
 import { useDb, useLive } from '@/hooks/db';
-import { privacyUrl } from '@/services/ads';
+import { adsAvailable, privacyUrl } from '@/services/ads';
 import { createBackup, parseBackup, restoreBackup } from '@/services/backup';
 import { pickBackup, saveBackup, shareBackup } from '@/services/backupFile';
 import { syncLibrary } from '@/services/exerciseLibrary';
@@ -97,7 +97,7 @@ export default function SettingsScreen() {
           <ListRow title={t('PDF okuma: PdfBox-Android')} sub="Apache-2.0" onPress={() => Linking.openURL('https://github.com/TomRoush/PdfBox-Android')} />
           <ListRow title={t('Yazı okuma: Google ML Kit')} sub={t('Cihazda çalışır')} onPress={() => Linking.openURL('https://developers.google.com/ml-kit/terms')} />
           <ListRow title={t('Anlatım çevirisi: OPUS-MT')} sub="CC BY 4.0 · Helsinki-NLP" onPress={() => Linking.openURL('https://github.com/Helsinki-NLP/Opus-MT')} />
-          <ListRow title={t('İsteğe bağlı reklam: Google AdMob')} sub={t('Yalnızca renk ekranında, sen istersen')} onPress={() => router.push('/colors')} />
+          {adsAvailable && <ListRow title={t('İsteğe bağlı reklam: Google AdMob')} sub={t('Yalnızca renk ekranında, sen istersen')} onPress={() => router.push('/colors')} />}
           {!!privacyUrl && <ListRow title={t('Gizlilik politikası')} onPress={() => Linking.openURL(privacyUrl!)} />}
           <ListRow title={t('Yazı tipi: Barlow Condensed')} sub="SIL Open Font License 1.1" onPress={() => Linking.openURL('https://github.com/jpt/barlow')} />
         </Card>

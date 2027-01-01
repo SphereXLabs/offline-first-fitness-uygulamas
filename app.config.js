@@ -6,7 +6,9 @@ const TEST = { appId: 'ca-app-pub-3940256099942544~3347511713', unit: 'ca-app-pu
 
 module.exports = ({ config }) => {
   const store = process.env.ANTRENMAN_STORE === '1';
-  const real = store && release.admobAppId && release.rewardedAdUnitId;
+  // Siteden indirilen sürüm: reklam hiç gösterilmez, bütün renkler açıktır
+  const adFree = process.env.ANTRENMAN_REKLAMSIZ === '1';
+  const real = !adFree && store && release.admobAppId && release.rewardedAdUnitId;
   return {
     ...config,
     plugins: [
@@ -16,7 +18,7 @@ module.exports = ({ config }) => {
     extra: {
       ...config.extra,
       // Mağaza derlemesinde kimlik yoksa özellik hiç gösterilmez
-      rewardedUnit: real ? release.rewardedAdUnitId : store ? null : TEST.unit,
+      rewardedUnit: real ? release.rewardedAdUnitId : store || adFree ? null : TEST.unit,
       testAds: !real,
       privacyUrl: release.privacyPolicyUrl || null,
     },

@@ -127,4 +127,11 @@ describe('reklam ayarları', () => {
     const text = readFileSync('src/app/colors.tsx', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '') + readFileSync('src/domain/guide.ts', 'utf8');
     expect(text).not.toMatch(/destek ol|bize destek|reklama tıkla|support us/i);
   });
+  it('reklamsız (site) derlemede reklam birimi yoktur ve ekranlar reklamı koşula bağlar', () => {
+    const require = createRequire(import.meta.url);
+    process.env.ANTRENMAN_REKLAMSIZ = '1';
+    try { expect(require('../app.config.js')({ config: { plugins: [] } }).extra.rewardedUnit).toBeNull(); } finally { delete process.env.ANTRENMAN_REKLAMSIZ; }
+    for (const f of ['src/app/colors.tsx', 'src/app/settings.tsx', 'src/app/guide.tsx', 'src/app/_layout.tsx']) expect(readFileSync(f, 'utf8')).toMatch(/adsAvailable (&&|\|\||\?)/);
+    expect(activeAccent('pink', Infinity, NOW)).toBe('pink');
+  });
 });

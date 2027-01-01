@@ -17,6 +17,7 @@ import { ACCENTS, activeAccent, type Accent } from '@/domain/accents';
 import { today } from '@/domain/dates';
 import { AppContext, type AppState } from '@/hooks/app';
 import { DbProvider, openDatabase } from '@/hooks/db';
+import { adsAvailable } from '@/services/ads';
 import { fillDemo } from '@/services/demo';
 import { seedLibrary, syncLibraryOnce } from '@/services/exerciseLibrary';
 import { muteReminders, rescheduleSupplements, setupChannels } from '@/services/notifications';
@@ -28,7 +29,7 @@ SplashScreen.preventAutoHideAsync().catch(() => {});
 const theme = (primary: string) => ({ ...DarkTheme, colors: { ...DarkTheme.colors, background: C.bg, card: C.bg, text: C.text, border: C.line, primary } });
 const readAccent = async (db: Database) => {
   const until = await getSetting(db, 'colors_until');
-  const accent = activeAccent(await getSetting(db, 'accent'), until, Date.now());
+  const accent = activeAccent(await getSetting(db, 'accent'), adsAvailable ? until : Infinity, Date.now());
   setAccent(ACCENTS[accent]);
   return { accent, colorsUntil: until };
 };

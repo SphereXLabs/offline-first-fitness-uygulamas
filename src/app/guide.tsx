@@ -7,6 +7,7 @@ import { Btn, Card, Icon, Row, Screen, T, type IconName } from '@/components/ui'
 import { guide, type TopicId } from '@/domain/guide';
 import { useApp } from '@/hooks/app';
 import { t } from '@/i18n';
+import { adsAvailable } from '@/services/ads';
 
 export default function Guide() {
   const { topic } = useLocalSearchParams<{ topic?: TopicId }>();
@@ -16,7 +17,7 @@ export default function Guide() {
     <Screen>
       <Stack.Screen options={{ title: t('Kullanım kılavuzu') }} />
       <T color={C.dim}>{t('Merak ettiğin bölüme dokun. Her ekranın üstündeki soru işareti de aynı anlatımı açar.')}</T>
-      {guide().map((g) => {
+      {guide().filter((g) => adsAvailable || g.id !== 'colors').map((g) => {
         const on = open === g.id;
         return (
           <Card key={g.id} style={{ gap: 14 }}>
