@@ -33,7 +33,18 @@ describe('yayın denetimi', () => {
     // Noktalı ortam değişkeni adlarını kabuk (dash) atar; imza sessizce deneme anahtarına düşer
     expect(build).toContain("'-I', '../scripts/signing.init.gradle'");
     expect(build).not.toContain('ORG_GRADLE_PROJECT_');
-    for (const v of ['ANTRENMAN_STORE_FILE', 'ANTRENMAN_STORE_PASSWORD']) for (const f of [build, gradle]) expect(f).toContain(v);
+    for (const v of ['ANTRENMAN_STORE_FILE', 'ANTRENMAN_STORE_PASSWORD', 'ANTRENMAN_STORE_ALIAS']) for (const f of [build, gradle]) expect(f).toContain(v);
+  });
+  it('site APK akışı elle başlar, reklamsız derler ve anahtarı yalnızca imza adımına verir', () => {
+    const flow = readFileSync('.github/workflows/site-apk.yml', 'utf8');
+    expect(flow).toMatch(/^on: workflow_dispatch$/m);
+    expect(flow).toContain("ANTRENMAN_REKLAMSIZ: '1'");
+    expect(flow).toContain('--draft');
+    const [derle, imzala] = flow.split(/^  imzala:$/m);
+    expect(derle).not.toContain('secrets.');
+    expect(imzala).not.toMatch(/npm ci|gradlew/);
+    expect(imzala.match(/secrets\./g)).toHaveLength(2);
+    expect(readFileSync('scripts/anahtar.ps1', 'utf8')).not.toMatch(/Invoke-WebRequest|Invoke-RestMethod|WebClient|curl/);
   });
   it('sürümler tutarlı, mağaza metinleri sınırların içinde', () => {
     const app = JSON.parse(readFileSync('app.json', 'utf8')).expo;

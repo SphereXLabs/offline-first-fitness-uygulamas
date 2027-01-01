@@ -13,7 +13,9 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 process.chdir(root);
 const OUT = 'yayin/cikti';
 const KEYS = process.env.ANTRENMAN_KEYS ?? join(homedir(), '.antrenman-defteri');
-const [STORE, SECRET] = [join(KEYS, 'yukleme-anahtari.jks'), join(KEYS, 'parola.txt')];
+// Windows betiği (anahtar.ps1) .p12 yazar; varsa o kullanılır ki site ve Play aynı anahtarla imzalansın
+const STORE = [join(KEYS, 'yukleme-anahtari.p12'), join(KEYS, 'yukleme-anahtari.jks')].find((f) => existsSync(f)) ?? join(KEYS, 'yukleme-anahtari.jks');
+const SECRET = join(KEYS, 'parola.txt');
 const json = (p) => JSON.parse(readFileSync(p, 'utf8'));
 const stop = (m) => { console.error(`\n✗ ${m}`); process.exit(1); };
 const win = process.platform === 'win32';
@@ -64,9 +66,11 @@ function build(r) {
   if (json('package.json').version !== version) stop('package.json ve app.json sürümleri farklı.');
   if (!process.argv.includes('--testsiz')) run('npm', ['run', 'check']);
   const password = readFileSync(SECRET, 'utf8').trim();
+  const alias = execFileSync('keytool', ['-J-Duser.language=en', '-list', '-v', '-keystore', STORE, '-storetype', 'PKCS12', '-storepass:file', SECRET], { encoding: 'utf8' }).match(/^Alias name: (.+)$/m)?.[1].trim();
+  if (!alias) stop('Anahtar dosyası okunamadı.');
   const env = {
     ...process.env, ANTRENMAN_STORE: '1', NODE_ENV: 'production',
-    ANTRENMAN_STORE_FILE: STORE, ANTRENMAN_STORE_PASSWORD: password,
+    ANTRENMAN_STORE_FILE: STORE, ANTRENMAN_STORE_PASSWORD: password, ANTRENMAN_STORE_ALIAS: alias,
   };
   run('npx', ['expo', 'prebuild', '-p', 'android', '--clean', '--no-install'], { env });
   // ANTRENMAN_GRADLE: ek gradle seçenekleri (ör. --max-workers=2)

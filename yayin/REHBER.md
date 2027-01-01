@@ -2,6 +2,20 @@
 
 Kodla ilgili kısım hazır. Aşağıdakiler hesap sahibi olarak senin yapman gerekenlerdir, sırasıyla.
 
+## 0. Önce siteden APK
+
+Play'i beklemeden reklamsız APK dağıtmak için:
+
+1. Windows'ta Başlat → **PowerShell** aç, şunu yapıştır:
+
+       irm https://raw.githubusercontent.com/SphereXLabs/offline-first-fitness-uygulamas/main/scripts/anahtar.ps1 | iex
+
+   Betik anahtarı `%USERPROFILE%\.antrenman-defteri` içinde oluşturur ve GitHub'a eklenecek iki gizli değeri sırayla panoya koyar. Bu klasörü USB belleğe yedekle; kaybolursa güncelleme çıkaramazsın.
+2. GitHub → Actions → **Site APK** → Run workflow. Bitince Releases altında **taslak** sürüm oluşur.
+3. Taslaktaki APK'yı kendi telefonunda dene (7. bölümdeki liste, reklam maddesi hariç), sonra yayınla.
+
+Play'e geçerken **aynı anahtarı** kullan: Play Console → Uygulama bütünlüğü → uygulama imzalama anahtarı olarak kendi anahtarını yükle. Google yeni anahtar üretirse siteden kuranlar Play sürümünü üstüne kuramaz. Bu yüzden `npm run release:key` ile ikinci bir anahtar oluşturma ve Yol A yerine Yol B'yi seç; `npm run release` aynı klasördeki anahtarı bulur.
+
 ## 1. Hesaplar
 
 1. **Play Console**: https://play.google.com/console. Tek seferlik ücret ve kimlik doğrulaması istenir.

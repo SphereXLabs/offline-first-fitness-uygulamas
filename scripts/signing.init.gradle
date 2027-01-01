@@ -6,7 +6,7 @@ allprojects { project ->
       def upload = android.signingConfigs.create('upload')
       upload.storeFile = new File(System.getenv('ANTRENMAN_STORE_FILE'))
       upload.storePassword = System.getenv('ANTRENMAN_STORE_PASSWORD')
-      upload.keyAlias = 'yukleme'
+      upload.keyAlias = System.getenv('ANTRENMAN_STORE_ALIAS')
       upload.keyPassword = System.getenv('ANTRENMAN_STORE_PASSWORD')
       android.buildTypes.getByName('release').signingConfig = upload
     }

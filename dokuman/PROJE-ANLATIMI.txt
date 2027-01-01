@@ -1,7 +1,7 @@
 ﻿================================================================================
 ANTRENMAN DEFTERİ
 Projenin baştan sona anlatımı
-Sürüm 1.3.0 (yapı 4) · 31 Aralık 2026
+Sürüm 1.3.0 (yapı 4) · 1 Ocak 2027
 ================================================================================
 
 İÇİNDEKİLER
@@ -280,7 +280,7 @@ Telefondan çıkan her şey bu listededir:
   1. İlk kurulumda ve istenince GitHub'dan hareket listesi indirilir. GitHub
      yalnızca IP adresini görür, kayıt gönderilmez.
   2. Kullanıcı dokununca MuscleWiki araması veya kaynak sayfası tarayıcıda açılır.
-  3. Kullanıcı "Reklamı izle"ye basarsa Google; IP adresini, cihaz tanımlayıcısını,
+  3. Yalnızca reklamlı Play sürümünde: kullanıcı "Reklamı izle"ye basarsa Google; IP adresini, cihaz tanımlayıcısını,
      reklamla etkileşimi ve tanılama bilgisini işler.
   4. Kullanıcı yedeği kendisi paylaşırsa dosya seçtiği yere gider.
 
@@ -355,7 +355,7 @@ Bilerek bırakılanlar
     disk şifrelemesi korur; kilidi kırılmış (root) telefonda bu koruma zayıflar.
 
 Bunlar uygulamanın kendi testleridir, bağımsız bir güvenlik firmasının denetimi
-değildir. Bütün testler "npm test" ile yeniden çalıştırılabilir (179 test).
+değildir. Bütün testler "npm test" ile yeniden çalıştırılabilir (181 test).
 
 
 --------------------------------------------------------------------------------
@@ -391,7 +391,13 @@ Süreler (geliştirme bilgisayarında; telefonda daha uzun sürer)
 13. İSTEĞE BAĞLI REKLAM SİSTEMİ
 --------------------------------------------------------------------------------
 
-Nasıl çalışır
+İki ayrı derleme vardır
+  - Siteden indirilecek sürüm: reklam kapalıdır, reklam yazısı hiç görünmez ve
+    bütün renkler herkese açıktır. Uygulama düz "ücretsiz" diye tanıtılır.
+  - Play sürümü: istenirse aşağıdaki isteğe bağlı reklam açılabilir. Açılırsa
+    sitedeki gizlilik sayfasına reklam bölümü eklenmelidir.
+
+Nasıl çalışır (yalnızca Play sürümü)
   - Uygulamada kendiliğinden çıkan reklam, afiş veya geçiş reklamı YOKTUR.
   - Ayarlar > Uygulama rengi ekranında "Reklamı izle" düğmesi vardır.
   - Kullanıcı reklamı sonuna kadar izlerse dört yeni vurgu rengi (bakır, turkuaz,
@@ -420,6 +426,17 @@ Koruma önlemleri
 14. PLAY STORE'A ÇIKIŞ
 --------------------------------------------------------------------------------
 
+Önce siteden dağıtım
+  Play süreci uzun sürdüğü için uygulama önce siteden APK olarak verilecek.
+  1. İmza anahtarı Windows'ta scripts/anahtar.ps1 ile bir kez oluşturulur.
+     Anahtar bilgisayarda kalır, yedeği USB bellekte durur.
+  2. Anahtar ve parolası GitHub'a gizli değer olarak eklenir.
+  3. GitHub'da "Site APK" akışı elle başlatılır. Testleri çalıştırır, reklamsız
+     APK'yı derler, imzalar ve taslak sürüm olarak koyar.
+  4. Taslak gerçek telefonda denenir, sonra yayınlanır ve siteye düğmesi konur.
+  Play'e geçerken AYNI anahtar seçilmelidir; yoksa siteden kuranlar Play
+  sürümünü üstüne kuramaz. Yeni sürümler siteden elle indirilir.
+
 Hazır olanlar (yayin klasöründe)
   REHBER.md       adım adım yayın rehberi
   magaza-<dil>.md yedi dilde mağaza metinleri
@@ -430,8 +447,9 @@ Hazır olanlar (yayin klasöründe)
 
 Depo ve web sayfası
   Kaynak kod: github.com/SphereXLabs/offline-first-fitness-uygulamas
-  Tanıtım sayfası: sinankaradayi.com deposunda "claude/antrenman-defteri" dalı.
-  Canlıya, site sahibi onaylayınca ana dala alınarak çıkar.
+  Tanıtım sayfası: sinankaradayi.com/tr/uygulamalar/antrenman-defteri/ (canlıda)
+  Gizlilik sayfası: sinankaradayi.com/tr/antrenman-defteri-gizlilik/
+  (hazır, site sahibi onaylayınca canlıya çıkar)
 
 Komutlar
   npm run release:site    gizlilik sayfasını ve app-ads.txt dosyasını hazırlar
@@ -476,6 +494,8 @@ kullanan telefonlarla uyumludur. İkisi de Play'in istediği şartlardır.
     hızı ve kilit ekranı bildirimi telefonda kontrol edilmelidir.
   - Gerçek bir reklam gösterimi denenmedi. Reklam akışı sahte bir reklam
     sistemiyle test edildi; gerçek gösterim için AdMob hesabı gerekir.
+  - GitHub'daki "Site APK" akışı henüz gerçek anahtarla çalıştırılmadı. Anahtar
+    betiği Linux'taki PowerShell'de denendi, Windows'ta denenmedi.
   - Mağaza paketi (.aab) gerçek kimliklerle ve senin anahtarınla üretilmedi.
     Expo bulut derlemesi de denenmedi.
   - Hareket anlatımlarının çoğu makine çevirisidir ve ekranda belirtilir. Her
@@ -497,8 +517,7 @@ kullanan telefonlarla uyumludur. İkisi de Play'in istediği şartlardır.
 
   - Play Console hesabı ve kimlik doğrulaması.
   - AdMob hesabı; uygulama kimliği ve ödüllü reklam birimi kimliği.
-  - Gizlilik sayfasında görünecek geliştirici adı ve iletişim e-postası.
-  - Gizlilik sayfası için herkese açık bir internet adresi.
+  - Windows'ta imza anahtarını oluşturmak ve iki gizli değeri GitHub'a eklemek.
   - Paket adı kararı: com.antrenmandefteri.app. İlk yüklemeden sonra
     değiştirilemez.
   - Yeni kişisel hesapsa 12 test kullanıcısı.
